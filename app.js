@@ -9,6 +9,7 @@ import {
   leadership,
 } from "./content.js";
 import { createNeuralScene } from "./neural-scene.js";
+import { initializeSpaceEffects } from "./space-effects.js";
 
 // Escape editable content before inserting it into markup.
 const escape = (value) =>
@@ -29,6 +30,10 @@ const categoryNames = {
 };
 
 function renderProfile() {
+  const metrics = document.querySelectorAll(".mission-value");
+  metrics[0].innerHTML = `${String(publications.length).padStart(2, "0")}<span>↗</span>`;
+  metrics[1].innerHTML = `${String(projects.length).padStart(2, "0")}<span>⌘</span>`;
+  metrics[2].innerHTML = `${escape(profile.education.cgpa)}<span>/ 10</span>`;
   document.querySelector(".brand-name").innerHTML =
     `${escape(profile.name)}<span>Research & engineering</span>`;
   document.querySelector(".intro-label").textContent =
@@ -263,6 +268,7 @@ document.querySelectorAll(".filter").forEach((button) =>
     renderPublications(button.dataset.filter);
   }),
 );
+initializeSpaceEffects();
 createNeuralScene(
   document.querySelector("#neural-canvas"),
   document.querySelector(".motion-toggle"),

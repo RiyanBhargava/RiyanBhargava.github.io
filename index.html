@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#111310" />
+    <meta name="theme-color" content="#060611" />
     <meta
       name="description"
       content="Riyan Bhargava — AI researcher and aspiring AI engineer at BITS Pilani, Dubai. Exploring LLM agent memory, trustworthy AI, and production systems."
@@ -19,7 +19,7 @@
     <meta property="og:type" content="website" />
     <meta
       property="og:image"
-      content="https://riyan-bhargava-research.dewyswift8.chatgpt.site/assets/social-card.svg"
+      content="https://riyan-bhargava-research.dewyswift8.chatgpt.site/assets/social-card.png"
     />
     <meta
       property="og:url"
@@ -27,6 +27,7 @@
     />
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./space.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -36,6 +37,9 @@
     <title>Riyan Bhargava — AI Research & Engineering</title>
   </head>
   <body>
+    <canvas id="starfield" class="starfield" aria-hidden="true"></canvas>
+    <div class="space-nebula" aria-hidden="true"></div>
+    <div class="space-grain" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="scroll-progress" aria-hidden="true"></div>
     <header class="site-header">
@@ -86,8 +90,8 @@
           <div class="hero-copy">
             <p class="intro-label">Hello, I’m Riyan.</p>
             <h1>
-              Curiosity.<br />Intelligence.<br /><span class="accent"
-                >Real-world impact.</span
+              Exploring<br />intelligence.<br /><span class="accent"
+                >Beyond limits.</span
               >
             </h1>
             <p id="hero-intro" class="hero-description"></p>
@@ -101,16 +105,38 @@
           </div>
           <div
             class="hero-art"
-            aria-label="Interactive rotating three-dimensional neural torus illustration"
+            aria-label="Interactive three-dimensional chrome sculpture with luminous orbital rings and satellites"
           >
             <div class="art-cross cross-one" aria-hidden="true">+</div>
             <div class="art-cross cross-two" aria-hidden="true">+</div>
             <div class="art-label mono">
-              FIG. 001 <span>CONNECTED INTELLIGENCE</span>
+              OBJECT / 001 <span>THE CURIOSITY ENGINE</span>
             </div>
             <canvas id="neural-canvas" aria-hidden="true"></canvas>
+            <div class="orbital-tag orbital-tag-one">
+              <span class="orbital-tag-icon">◈</span>
+              <div>
+                <small>RESEARCH COORDINATE / 01</small
+                ><strong>Agent memory</strong>
+              </div>
+              <span class="orbital-tag-dot"></span>
+            </div>
+            <div class="orbital-tag orbital-tag-two">
+              <span class="orbital-tag-icon">✧</span>
+              <div>
+                <small>RESEARCH COORDINATE / 02</small
+                ><strong>Trustworthy AI</strong>
+              </div>
+              <span class="orbital-tag-dot"></span>
+            </div>
+            <div class="orbital-tag orbital-tag-three">
+              <span class="orbital-tag-icon">⌘</span>
+              <div>
+                <small>EXPLORATION / 03</small><strong>AI engineering</strong>
+              </div>
+            </div>
             <div class="art-note mono">
-              <span class="art-signal"></span> ALWAYS EXPLORING
+              <span class="art-signal"></span> A UNIVERSE OF POSSIBILITIES
             </div>
             <button
               class="motion-toggle"
@@ -134,6 +160,29 @@
           >
         </div>
       </section>
+
+      <div class="mission-data section-shell" aria-label="Portfolio overview">
+        <div>
+          <span class="mission-value">06<span>↗</span></span>
+          <p>Research papers</p>
+          <small>QUESTIONS INTO CONTRIBUTIONS</small>
+        </div>
+        <div>
+          <span class="mission-value">02<span>⌘</span></span>
+          <p>Featured systems</p>
+          <small>IDEAS INTO WORKING SOFTWARE</small>
+        </div>
+        <div>
+          <span class="mission-value">9.12<span>/ 10</span></span>
+          <p>Academic CGPA</p>
+          <small>BITS PILANI, DUBAI</small>
+        </div>
+        <a href="#contact"
+          ><span class="mission-symbol">✳</span>
+          <p>Let’s explore<br />what’s possible.</p>
+          <span class="mission-arrow">↗</span></a
+        >
+      </div>
 
       <div class="topic-strip" aria-hidden="true">
         <div>

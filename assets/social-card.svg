@@ -1,1 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#111310"/><circle cx="1050" cy="300" r="240" fill="none" stroke="#d7fa77" stroke-width="1"/><circle cx="1050" cy="300" r="180" fill="none" stroke="#d7fa77" stroke-width="1"/><circle cx="1050" cy="300" r="120" fill="none" stroke="#d7fa77" stroke-width="1"/><text x="80" y="110" fill="#d7fa77" font-family="Arial,sans-serif" font-size="24">AI RESEARCH &amp; ENGINEERING</text><text x="80" y="270" fill="#f2f2e9" font-family="Arial,sans-serif" font-size="80" font-weight="700">Riyan Bhargava</text><text x="80" y="355" fill="#a9ad9f" font-family="Arial,sans-serif" font-size="38">Curiosity. Intelligence.</text><text x="80" y="415" fill="#d7fa77" font-family="Arial,sans-serif" font-size="38">Real-world impact.</text><text x="80" y="550" fill="#a9ad9f" font-family="Arial,sans-serif" font-size="24">BITS Pilani, Dubai · LLM agents · Trustworthy AI</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="nebula"><stop stop-color="#4b286d"/><stop offset="1" stop-color="#060611"/></radialGradient>
+    <linearGradient id="accent"><stop stop-color="#d8c7ff"/><stop offset="1" stop-color="#86ddff"/></linearGradient>
+    <radialGradient id="planet" cx="30%" cy="25%"><stop stop-color="#e3d6ff"/><stop offset=".25" stop-color="#9d8bc6"/><stop offset=".6" stop-color="#34254f"/><stop offset="1" stop-color="#100c20"/></radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#060611"/>
+  <ellipse cx="1000" cy="300" rx="500" ry="400" fill="url(#nebula)"/>
+  <g fill="#b3a8cf"><circle cx="90" cy="155" r="1.2"/><circle cx="450" cy="80" r="1"/><circle cx="720" cy="180" r="1.5"/><circle cx="1100" cy="110" r="1.2"/><circle cx="800" cy="510" r="1.2"/><circle cx="330" cy="470" r="1.2"/><circle cx="1080" cy="540" r="1.5"/><circle cx="980" cy="65" r="1"/></g>
+  <circle cx="980" cy="310" r="134" fill="url(#planet)"/>
+  <g fill="none" stroke-width="1.5"><ellipse cx="980" cy="310" rx="210" ry="75" stroke="#b39ae3" transform="rotate(-30 980 310)"/><ellipse cx="980" cy="310" rx="210" ry="100" stroke="#86cce8" transform="rotate(55 980 310)"/></g>
+  <text x="80" y="105" fill="#b6a1d4" font-family="Arial,sans-serif" font-size="20" letter-spacing="3">AI RESEARCH &amp; ENGINEERING</text>
+  <text x="80" y="240" fill="#f5f0ff" font-family="Arial,sans-serif" font-size="76" font-weight="700">Riyan Bhargava</text>
+  <text x="80" y="335" fill="#c6b9dc" font-family="Arial,sans-serif" font-size="38">Exploring intelligence.</text>
+  <text x="80" y="400" fill="url(#accent)" font-family="Arial,sans-serif" font-size="54">Beyond limits.</text>
+  <text x="80" y="550" fill="#a499b7" font-family="Arial,sans-serif" font-size="22">BITS Pilani, Dubai · LLM agents · Trustworthy AI</text>
+</svg>
