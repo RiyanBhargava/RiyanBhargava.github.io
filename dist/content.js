@@ -45,6 +45,52 @@ export const profile = {
   },
 };
 
+/** The 3D reactor is a symbolic map of these research directions. */
+export const researchDomains = [
+  {
+    id: "memory",
+    code: "01",
+    label: "Agent memory",
+    title: "Intelligence that remembers.",
+    symbol: "∞",
+    color: "#bba1ff",
+    meaning:
+      "Interlocking loops represent context carried across steps and sessions.",
+    description:
+      "Exploring bounded memory, exact-text recall, and secure retrieval for long-horizon agents.",
+    papers: ["lalm", "krex"],
+    projects: [],
+  },
+  {
+    id: "trust",
+    code: "02",
+    label: "Trustworthy AI",
+    title: "Capability, with safeguards.",
+    symbol: "◇",
+    color: "#81dcf3",
+    meaning:
+      "A protective lattice represents the evaluation and safeguards around an intelligent system.",
+    description:
+      "Studying agent monitoring, memory security, and fair learning across institutions.",
+    papers: ["tripwire", "krex", "federated"],
+    projects: [],
+  },
+  {
+    id: "engineering",
+    code: "03",
+    label: "AI engineering",
+    title: "Ideas become working systems.",
+    symbol: "⌘",
+    color: "#efba87",
+    meaning:
+      "Connected modules represent the components that turn an idea into a working application.",
+    description:
+      "Building agent workflows and retrieval systems, and investigating software maintenance risk.",
+    papers: ["patchmorrow"],
+    projects: ["agentic", "rag"],
+  },
+];
+
 export const publications = [
   {
     id: "lalm",

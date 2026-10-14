@@ -109,10 +109,148 @@ export function createNeuralScene(canvas, toggle) {
   });
   const sculpture = new THREE.Mesh(
     new THREE.TorusKnotGeometry(1.04, 0.34, 220, 36, 2, 3),
-    chrome,
+    chrome.clone(),
   );
   sculpture.rotation.set(0.3, 0.1, 0.3);
   assembly.add(sculpture);
+
+  // Each form stands for a specific part of the portfolio, not a model output.
+  const trust = new THREE.Group();
+  const trustCore = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(0.85, 1),
+    chrome.clone(),
+  );
+  trustCore.material.color.set("#b9e3ed");
+  trust.add(trustCore);
+  const lattice = new THREE.LineSegments(
+    new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.55, 1)),
+    new THREE.LineBasicMaterial({
+      color: 0x8de3f9,
+      transparent: true,
+      opacity: 0.78,
+    }),
+  );
+  trust.add(lattice);
+  const latticeVertices = new THREE.IcosahedronGeometry(1.55, 1).getAttribute(
+    "position",
+  );
+  const latticePoints = new THREE.Points(
+    new THREE.BufferGeometry().setAttribute("position", latticeVertices),
+    new THREE.PointsMaterial({
+      color: 0xd9faff,
+      size: 0.055,
+      transparent: true,
+      opacity: 0.9,
+    }),
+  );
+  trust.add(latticePoints);
+  assembly.add(trust);
+
+  const engineering = new THREE.Group();
+  const modulePositions = [
+    [0, 0, 0],
+    [-0.95, 0.8, 0.3],
+    [0.9, 0.7, -0.35],
+    [-0.8, -0.8, -0.4],
+    [0.9, -0.7, 0.4],
+  ];
+  const modules = modulePositions.map((position, index) => {
+    const material = chrome.clone();
+    material.color.set(index === 0 ? "#ffe2c1" : "#cbb7d7");
+    const cube = new THREE.Mesh(
+      new THREE.BoxGeometry(
+        index === 0 ? 0.8 : 0.57,
+        index === 0 ? 0.8 : 0.57,
+        index === 0 ? 0.8 : 0.57,
+      ),
+      material,
+    );
+    cube.position.set(...position);
+    cube.rotation.set(0.1, 0.2, 0.1);
+    cube.add(
+      new THREE.LineSegments(
+        new THREE.EdgesGeometry(cube.geometry),
+        new THREE.LineBasicMaterial({
+          color: 0xffc995,
+          transparent: true,
+          opacity: 0.7,
+        }),
+      ),
+    );
+    engineering.add(cube);
+    return cube;
+  });
+  const moduleLinksGeometry = new THREE.BufferGeometry();
+  const linkPositions = new THREE.Float32BufferAttribute(
+    new Float32Array((modules.length - 1) * 6),
+    3,
+  );
+  moduleLinksGeometry.setAttribute("position", linkPositions);
+  const moduleLinks = new THREE.LineSegments(
+    moduleLinksGeometry,
+    new THREE.LineBasicMaterial({
+      color: 0xd8b39d,
+      transparent: true,
+      opacity: 0.55,
+    }),
+  );
+  engineering.add(moduleLinks);
+  assembly.add(engineering);
+  const models = [sculpture, trust, engineering];
+  const weights = [1, 0, 0];
+  let previousModelTime = performance.now();
+  let selectedDomain = 0,
+    spread = 0;
+  const modelMaterials = models.map((model) => {
+    const materials = new Set();
+    model.traverse((node) => {
+      if (node.material) {
+        const values = Array.isArray(node.material)
+          ? node.material
+          : [node.material];
+        values.forEach((material) => {
+          material.transparent = true;
+          material.userData.originalOpacity = material.opacity;
+          materials.add(material);
+        });
+      }
+    });
+    return [...materials];
+  });
+  function updateModels(immediate = false) {
+    const now = performance.now();
+    const blend =
+      1 - Math.exp(-Math.min(0.2, (now - previousModelTime) / 1000) * 10);
+    previousModelTime = now;
+    models.forEach((model, index) => {
+      weights[index] = immediate
+        ? Number(index === selectedDomain)
+        : weights[index] +
+          (Number(index === selectedDomain) - weights[index]) * blend;
+      model.visible = weights[index] > 0.01;
+      model.scale.setScalar(0.8 + weights[index] * 0.2);
+      modelMaterials[index].forEach((material) => {
+        material.opacity = material.userData.originalOpacity * weights[index];
+      });
+    });
+    lattice.scale.setScalar(1 + spread * 0.3);
+    latticePoints.scale.copy(lattice.scale);
+    modules.forEach((module, index) => {
+      module.position
+        .fromArray(modulePositions[index])
+        .multiplyScalar(1 + spread * 0.65);
+      if (index) {
+        linkPositions.setXYZ((index - 1) * 2, 0, 0, 0);
+        linkPositions.setXYZ(
+          (index - 1) * 2 + 1,
+          module.position.x,
+          module.position.y,
+          module.position.z,
+        );
+      }
+    });
+    linkPositions.needsUpdate = true;
+  }
 
   // A wider translucent tube surrounds each thin orbital line for a soft glow.
   const orbits = [];
@@ -146,8 +284,9 @@ export function createNeuralScene(canvas, toggle) {
   }
   orbit(2.08, 0xa18aff, [1.05, 0.28, 0.15]);
   orbit(2.3, 0x72ddff, [1.25, -0.7, -0.45], 0.005);
-  orbit(1.9, 0xc2b3ff, [0.25, 1.05, 0.45], 0.004);
+  orbit(1.9, 0xefba87, [0.25, 1.05, 0.45], 0.004);
   const satellites = [];
+  const satelliteTargets = [];
   for (let i = 0; i < 3; i++) {
     const satellite = new THREE.Mesh(
       i === 1
@@ -164,7 +303,20 @@ export function createNeuralScene(canvas, toggle) {
         : chrome,
     );
     orbits[i].add(satellite);
+    satellite.material = satellite.material.clone();
+    satellite.material.color.set([0xc6b1ed, 0x8fdfff, 0xecc29f][i]);
     satellites.push(satellite);
+    const target = new THREE.Mesh(
+      new THREE.SphereGeometry(0.3, 12, 12),
+      new THREE.MeshBasicMaterial({
+        transparent: true,
+        opacity: 0,
+        depthWrite: false,
+      }),
+    );
+    target.userData.domain = ["memory", "trust", "engineering"][i];
+    orbits[i].add(target);
+    satelliteTargets.push(target);
   }
 
   let randomSeed = 91;
@@ -207,6 +359,7 @@ export function createNeuralScene(canvas, toggle) {
   scene.add(particles);
 
   const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let obscured = false;
   let paused = preference.matches,
     visible = true,
     dragging = false,
@@ -219,8 +372,51 @@ export function createNeuralScene(canvas, toggle) {
     targetY = -0.1,
     mouseX = 0,
     mouseY = 0;
+  let pointerDownX = 0,
+    pointerDownY = 0;
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+  document.addEventListener("portfolio:domain", (event) => {
+    selectedDomain = event.detail.index;
+    canvas.dataset.domain = event.detail.id;
+    orbits.forEach((orbit, index) =>
+      orbit.children.slice(0, 2).forEach((mesh, childIndex) => {
+        mesh.material.opacity =
+          index === selectedDomain
+            ? childIndex
+              ? 0.13
+              : 1
+            : childIndex
+              ? 0.035
+              : 0.3;
+      }),
+    );
+    updateModels(paused || !visible);
+    render();
+  });
+  document.addEventListener("portfolio:reactor-spread", (event) => {
+    spread = event.detail.value;
+    updateModels(true);
+    render();
+  });
+  document.addEventListener("portfolio:reactor-zoom", (event) => {
+    camera.position.z = Math.max(
+      6.8,
+      Math.min(14, camera.position.z + event.detail.delta),
+    );
+    render();
+  });
+  document.addEventListener("portfolio:reactor-reset", () => {
+    targetX = 0.28;
+    targetY = -0.1;
+    assembly.rotation.set(targetX, targetY, -0.4);
+    camera.position.z = canvas.clientWidth < 450 ? 11.2 : 9.8;
+    render();
+  });
   function render() {
     if (canvas.hidden) return;
+    updateModels(paused);
+    orbits.forEach((orbit) => orbit.scale.setScalar(1 + spread * 0.2));
     satellites.forEach((satellite, index) => {
       const angle = elapsed * (0.15 + index * 0.06) + index * 2.15;
       const radius = [2.08, 2.3, 1.9][index];
@@ -230,17 +426,22 @@ export function createNeuralScene(canvas, toggle) {
         0,
       );
       satellite.rotation.y = elapsed * 0.2;
+      satelliteTargets[index].position.copy(satellite.position);
     });
     renderer.render(scene, camera);
   }
   function tick(time) {
     frame = 0;
-    if (paused || !visible || document.hidden || canvas.hidden) return;
-    const delta = Math.min((time - previousTime) / 1000, 0.05);
+    if (paused || obscured || !visible || document.hidden || canvas.hidden)
+      return;
+    const delta = Math.max(0, Math.min((time - previousTime) / 1000, 0.05));
     previousTime = time;
     elapsed += delta;
     sculpture.rotation.y += delta * 0.09;
     sculpture.rotation.z += delta * 0.035;
+    trust.rotation.y += delta * 0.09;
+    trust.rotation.z += delta * 0.025;
+    engineering.rotation.y += delta * 0.09;
     particles.rotation.y += delta * 0.018;
     assembly.position.y = Math.sin(elapsed * 0.45) * 0.09;
     assembly.rotation.x +=
@@ -263,7 +464,7 @@ export function createNeuralScene(canvas, toggle) {
     document.dispatchEvent(
       new CustomEvent("portfolio:motion", { detail: { paused } }),
     );
-    if (!paused && visible && !document.hidden) {
+    if (!paused && !obscured && visible && !document.hidden) {
       previousTime = performance.now();
       frame = requestAnimationFrame(tick);
     } else render();
@@ -290,6 +491,20 @@ export function createNeuralScene(canvas, toggle) {
     synchronize();
   });
   document.addEventListener("visibilitychange", synchronize);
+  const modalObserver = new MutationObserver(() => {
+    obscured = Boolean(
+      document.querySelector("#detail-dialog[open], #command-dialog[open]"),
+    );
+    synchronize();
+  });
+  document
+    .querySelectorAll("#detail-dialog, #command-dialog")
+    .forEach((dialog) =>
+      modalObserver.observe(dialog, {
+        attributes: true,
+        attributeFilter: ["open"],
+      }),
+    );
   window.addEventListener(
     "pointermove",
     (event) => {
@@ -302,6 +517,8 @@ export function createNeuralScene(canvas, toggle) {
     dragging = true;
     lastX = event.clientX;
     lastY = event.clientY;
+    pointerDownX = event.clientX;
+    pointerDownY = event.clientY;
     canvas.setPointerCapture(event.pointerId);
   });
   canvas.addEventListener("pointermove", (event) => {
@@ -319,8 +536,23 @@ export function createNeuralScene(canvas, toggle) {
       render();
     }
   });
-  canvas.addEventListener("pointerup", () => {
+  canvas.addEventListener("pointerup", (event) => {
     dragging = false;
+    if (
+      Math.hypot(event.clientX - pointerDownX, event.clientY - pointerDownY) < 7
+    ) {
+      const bounds = canvas.getBoundingClientRect();
+      pointer.set(
+        ((event.clientX - bounds.left) / bounds.width) * 2 - 1,
+        (-(event.clientY - bounds.top) / bounds.height) * 2 + 1,
+      );
+      raycaster.setFromCamera(pointer, camera);
+      const hit = raycaster.intersectObjects(satelliteTargets)[0];
+      if (hit)
+        document
+          .querySelector(`button[data-domain="${hit.object.userData.domain}"]`)
+          .click();
+    }
   });
   canvas.addEventListener("pointercancel", () => {
     dragging = false;
@@ -332,5 +564,7 @@ export function createNeuralScene(canvas, toggle) {
     canvas.parentElement.classList.add("scene-fallback");
   });
   canvas.dataset.renderer = "webgl";
+  canvas.dataset.domain = "memory";
+  updateModels(true);
   synchronize();
 }

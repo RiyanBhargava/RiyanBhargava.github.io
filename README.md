@@ -2,6 +2,10 @@
 
 A space-inspired portfolio with a reflective WebGL sculpture, orbital satellites, a layered star field, glass panels, perspective card interactions, filterable research, and project detail dialogs.
 
+The **Research Reactor** gives the main sculpture a purpose. Its selectable forms represent memory (interlocking loops), trustworthy AI (a protective lattice), and engineering (connected modules). Each direction links to the real papers and projects behind it. **Enter the research lab** opens an immersive viewer with rotation, zoom, expansion, reset, and keyboard direction shortcuts (1–3).
+
+The research constellation groups papers by category, opens paper details, and responds to text search and filters. The project cards contain separate WebGL exhibits: an agent assembly and a retrieval engine. Selecting their stages highlights components and explains the corresponding workflow output. These scenes are architecture illustrations.
+
 The hero cycles through editable interests with typing and backspacing. **Ctrl/⌘K** opens a searchable quick-jump menu for sections, papers, projects, and copying your email. Papers support combined text search and category filters; project dialogs include interactive architecture walkthroughs. A floating control dock pauses visual effects everywhere and remembers the preference on the visitor's device. Reduced-motion preferences are respected, and the Dubai clock uses the configured time zone.
 
 ## Start locally
@@ -38,6 +42,10 @@ Open http://127.0.0.1:4173. No dependency installation is needed. JavaScript mod
 | `scripts/serve.mjs`       | Small local development server                                 |
 | `scripts/check.mjs`       | Content and asset validation                                   |
 | `.openai/hosting.json`    | Sites hosting configuration and project identity               |
+
+### Edit the 3D lab
+
+Edit the `researchDomains` array in `content.js` to update reactor descriptions, colors, and the paper/project IDs linked to each direction. Keep the `memory`, `trust`, and `engineering` IDs and their order; each maps to its corresponding 3D form. `reactor.js` handles the immersive viewer, `neural-scene.js` renders the reactor, `exhibits.js` renders the constellation and project scenes, and `lab.css` styles these experiences. Secondary scenes suspend when offscreen or covered by a dialog. The immersive viewer moves the existing reactor canvas rather than creating another graphics context.
 
 ### Add a paper
 

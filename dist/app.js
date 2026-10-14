@@ -7,6 +7,7 @@ import {
   skillGroups,
   awards,
   leadership,
+  researchDomains,
 } from "./content.js";
 import { createNeuralScene } from "./neural-scene.js";
 import { initializeSpaceEffects } from "./space-effects.js";
@@ -16,6 +17,8 @@ import {
   initializeProjectDetails,
 } from "./project-details.js";
 import { escapeHTML as escape } from "./utils.js";
+import { initializeReactor } from "./reactor.js";
+import { initializeExhibits } from "./exhibits.js";
 
 let researchFilter = "all";
 const external = 'target="_blank" rel="noopener noreferrer"';
@@ -85,6 +88,11 @@ function renderPublications(filter = "all") {
   );
   document.querySelector("#research-results-status").textContent =
     `Showing ${papers.length} of ${publications.length} papers`;
+  document.dispatchEvent(
+    new CustomEvent("portfolio:research-filter", {
+      detail: { ids: papers.map((paper) => paper.id) },
+    }),
+  );
   document.querySelector("#publication-list").innerHTML =
     papers
       .map((paper) => {
@@ -96,6 +104,9 @@ function renderPublications(filter = "all") {
 }
 
 function projectVisual(id) {
+  const project = projects.find((item) => item.id === id);
+  if (project?.workflow)
+    return `<div class="project-visual interactive-exhibit" data-exhibit="${escape(id)}"><span class="visual-label">${id === "agentic" ? "THE AGENT ASSEMBLY" : "THE KNOWLEDGE ENGINE"}</span><span class="visual-topright">INTERACTIVE 3D</span><canvas class="project-canvas" aria-hidden="true"></canvas><div class="exhibit-stage-buttons" role="group" aria-label="Explore ${escape(project.name)} stages">${project.workflow.map((step, index) => `<button data-exhibit-step="${index}" aria-pressed="${index === 0}">${escape(step.name)}</button>`).join("")}</div><p class="exhibit-output" aria-live="polite">${escape(project.workflow[0].output)}</p><span class="exhibit-hint">SELECT A STAGE TO EXPLORE</span></div>`;
   if (id === "agentic")
     return `<div class="project-visual"><span class="visual-label">AGENT ORCHESTRATION</span><span class="visual-topright">01 / SYSTEM</span><div class="agent-flow" aria-hidden="true"><div class="agent-node"><span>⌘</span><strong>PLANNER</strong><small>DEFINE THE PLAN</small></div><div class="flow-connector"></div><div class="agent-node"><span>◇</span><strong>ARCHITECT</strong><small>DESIGN THE SYSTEM</small></div><div class="flow-connector"></div><div class="agent-node"><span>⌥</span><strong>CODER</strong><small>BUILD THE APP</small></div></div><div class="visual-bottom"><span>LANGGRAPH WORKFLOW</span><span>PROMPT → PROJECT</span></div></div>`;
   return `<div class="project-visual"><span class="visual-label">GROUNDED INTELLIGENCE</span><span class="visual-topright">02 / SYSTEM</span><div class="rag-stack" aria-hidden="true"><div class="documents"><div class="document-sheet"></div><div class="document-sheet"></div><div class="document-sheet"><span></span><span></span><span></span><span></span></div></div><div class="retrieval-core"><span>⌘</span><small>RETRIEVE</small></div><div class="answer-card"><strong>GROUNDED ANSWER</strong><i></i><i></i><i></i><small>[1] SOURCE</small></div></div><div class="visual-bottom"><span>HYBRID RETRIEVAL + RERANKING</span><span>EVIDENCE → ANSWER</span></div></div>`;
@@ -295,6 +306,8 @@ document.querySelectorAll(".filter").forEach((button) =>
 );
 initializeSpaceEffects();
 initializeFeatures({ profile, publications, projects });
+initializeReactor({ domains: researchDomains, publications, projects });
+initializeExhibits({ publications, projects });
 createNeuralScene(
   document.querySelector("#neural-canvas"),
   document.querySelector(".motion-toggle"),

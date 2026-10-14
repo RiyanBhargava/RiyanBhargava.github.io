@@ -1,11 +1,32 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { profile, publications, projects, learning } from "../dist/content.js";
+import {
+  profile,
+  publications,
+  projects,
+  learning,
+  researchDomains,
+} from "../dist/content.js";
 
 // Content checks catch the edits most likely to break a personal portfolio.
 assert.ok(profile.email.includes("@"));
 assert.ok(profile.education.cgpa);
+assert.equal(
+  new Set(researchDomains.map((domain) => domain.id)).size,
+  researchDomains.length,
+);
+for (const domain of researchDomains) {
+  assert.ok(domain.title && domain.meaning && domain.color);
+  assert.ok(
+    domain.papers.every((id) => publications.some((paper) => paper.id === id)),
+  );
+  assert.ok(
+    domain.projects.every((id) =>
+      projects.some((project) => project.id === id),
+    ),
+  );
+}
 assert.ok(
   profile.typedPhrases.length &&
     profile.typedPhrases.every(
@@ -62,6 +83,9 @@ for (const entry of [
   "features.css",
   "project-details.js",
   "utils.js",
+  "reactor.js",
+  "exhibits.js",
+  "lab.css",
   "vendor/three.module.min.js",
   "vendor/three.core.min.js",
   "vendor/THREE-LICENSE.txt",
