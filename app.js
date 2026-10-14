@@ -10,16 +10,14 @@ import {
 } from "./content.js";
 import { createNeuralScene } from "./neural-scene.js";
 import { initializeSpaceEffects } from "./space-effects.js";
+import { initializeFeatures } from "./features.js";
+import {
+  renderProjectDetails,
+  initializeProjectDetails,
+} from "./project-details.js";
+import { escapeHTML as escape } from "./utils.js";
 
-// Escape editable content before inserting it into markup.
-const escape = (value) =>
-  String(value ?? "").replace(
-    /[&<>"']/g,
-    (char) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
-        char
-      ],
-  );
+let researchFilter = "all";
 const external = 'target="_blank" rel="noopener noreferrer"';
 const tags = (values) =>
   `<div class="tags">${values.map((value) => `<span class="tag">${escape(value)}</span>`).join("")}</div>`;
@@ -41,13 +39,14 @@ function renderProfile() {
   document.querySelector(".hero-topline .eyebrow").innerHTML =
     `<span class="status-dot"></span>${escape(profile.role.toUpperCase())}`;
   document.querySelector(".hero-location").innerHTML =
-    `${escape(profile.location.toUpperCase())}<span>25.2048° N, 55.2708° E</span>`;
+    `${escape(profile.location.toUpperCase())}<span id="dubai-time"></span>`;
   document.querySelector("#hero-intro").textContent = profile.intro;
   document.querySelector("#about-copy").textContent = profile.about;
   document.querySelector("#about-links").innerHTML =
     `<a href="${escape(profile.github)}" ${external}>GitHub ↗</a><a href="${escape(profile.linkedin)}" ${external}>LinkedIn ↗</a><a href="mailto:${escape(profile.email)}">Say hello ↗</a>`;
   document.querySelector("#education-name").textContent =
     profile.education.institution;
+  document.querySelector("#education-logo").src = profile.education.logo;
   document.querySelector("#education-degree").textContent =
     profile.education.degree;
   document.querySelector("#education-period").textContent =
@@ -71,15 +70,29 @@ function renderProfile() {
 }
 
 function renderPublications(filter = "all") {
+  researchFilter = filter;
+  const query = document
+    .querySelector("#paper-search")
+    .value.trim()
+    .toLowerCase();
   const papers = publications.filter(
-    (paper) => filter === "all" || paper.category === filter,
+    (paper) =>
+      (filter === "all" || paper.category === filter) &&
+      [paper.name, paper.title, paper.description, paper.venue, ...paper.tags]
+        .join(" ")
+        .toLowerCase()
+        .includes(query),
   );
-  document.querySelector("#publication-list").innerHTML = papers
-    .map((paper) => {
-      const index = publications.indexOf(paper) + 1;
-      return `<article class="publication-row"><span class="paper-number">${String(index).padStart(2, "0")}</span><div class="paper-info"><span class="paper-category">${escape(categoryNames[paper.category])}</span><button class="paper-title-button" data-paper="${escape(paper.id)}"><strong>${escape(paper.name)}</strong><br>${escape(paper.title)}</button><p class="paper-description">${escape(paper.description)}</p></div><div class="paper-meta"><span class="publication-status">${escape(paper.status)}</span>${paper.venue ? `<span class="venue">${escape(paper.venue)}<span class="ranking">${escape(paper.ranking)}</span></span>` : ""}</div><button class="paper-open" data-paper="${escape(paper.id)}" aria-label="Read about ${escape(paper.name)}">↗</button></article>`;
-    })
-    .join("");
+  document.querySelector("#research-results-status").textContent =
+    `Showing ${papers.length} of ${publications.length} papers`;
+  document.querySelector("#publication-list").innerHTML =
+    papers
+      .map((paper) => {
+        const index = publications.indexOf(paper) + 1;
+        return `<article class="publication-row"><span class="paper-number">${String(index).padStart(2, "0")}</span><div class="paper-info"><span class="paper-category">${escape(categoryNames[paper.category])}</span><button class="paper-title-button" data-paper="${escape(paper.id)}"><strong>${escape(paper.name)}</strong><br>${escape(paper.title)}</button><p class="paper-description">${escape(paper.description)}</p></div><div class="paper-meta"><span class="publication-status">${escape(paper.status)}</span>${paper.venue ? `<span class="venue">${escape(paper.venue)}<span class="ranking">${escape(paper.ranking)}</span></span>` : ""}</div><button class="paper-open" data-paper="${escape(paper.id)}" aria-label="Read about ${escape(paper.name)}">↗</button></article>`;
+      })
+      .join("") ||
+    `<div class="research-empty"><span aria-hidden="true">⌕</span><h3>No papers found</h3><p>Try a different search or explore all research.</p><button data-research-reset>Reset search <span aria-hidden="true">↗</span></button></div>`;
 }
 
 function projectVisual(id) {
@@ -107,7 +120,7 @@ function renderExperience() {
   document.querySelector("#experience-content").innerHTML = experience
     .map(
       (item) =>
-        `<article class="experience-layout"><div class="experience-intro"><div class="experience-brand"><span class="emirates-icon" aria-hidden="true">e</span><h2>${escape(item.company)}</h2></div><h3>${escape(item.role)}</h3><p class="mono">${escape(item.period)}</p><p>${escape(item.summary)}</p></div><div class="experience-points">${item.points.map((point, index) => `<div class="experience-point"><span>0${index + 1}</span><div><h4>${escape(point.title)}</h4><p>${escape(point.text)}</p></div></div>`).join("")}</div></article>`,
+        `<article class="experience-layout"><div class="experience-intro"><div class="experience-brand"><span class="logo-crop"><img class="emirates-logo" src="${escape(item.logo)}" alt="${escape(item.company)}" width="768" height="768" loading="lazy"/></span><h2 class="sr-only">${escape(item.company)}</h2></div><h3>${escape(item.role)}</h3><p class="mono">${escape(item.period)}</p><p>${escape(item.summary)}</p></div><div class="experience-points">${item.points.map((point, index) => `<div class="experience-point"><span>0${index + 1}</span><div><h4>${escape(point.title)}</h4><p>${escape(point.text)}</p></div></div>`).join("")}</div></article>`,
     )
     .join("");
   document.querySelector("#skills-grid").innerHTML = skillGroups
@@ -165,7 +178,7 @@ function initializeDialogs() {
       open(
         project.category,
         project.name,
-        `<p>${escape(project.description)}</p><p>${escape(project.details)}</p><ul>${project.features.map((feature) => `<li>${escape(feature)}</li>`).join("")}</ul>${tags(project.tags)}<a class="button button-primary" href="${escape(project.github)}" ${external}>Explore on GitHub <span>↗</span></a>`,
+        renderProjectDetails(project),
         projectButton,
       );
     }
@@ -258,6 +271,18 @@ renderProjects();
 renderExperience();
 initializeDialogs();
 initializeNavigation();
+initializeProjectDetails(projects);
+document
+  .querySelector("#paper-search")
+  .addEventListener("input", () => renderPublications(researchFilter));
+document
+  .querySelector("#publication-list")
+  .addEventListener("click", (event) => {
+    if (!event.target.closest("[data-research-reset]")) return;
+    document.querySelector("#paper-search").value = "";
+    document.querySelector('[data-filter="all"]').click();
+    document.querySelector("#paper-search").focus();
+  });
 document.querySelectorAll(".filter").forEach((button) =>
   button.addEventListener("click", () => {
     document.querySelectorAll(".filter").forEach((filter) => {
@@ -269,6 +294,7 @@ document.querySelectorAll(".filter").forEach((button) =>
   }),
 );
 initializeSpaceEffects();
+initializeFeatures({ profile, publications, projects });
 createNeuralScene(
   document.querySelector("#neural-canvas"),
   document.querySelector(".motion-toggle"),
