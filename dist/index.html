@@ -28,6 +28,7 @@
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./space.css" />
+    <link rel="stylesheet" href="./features.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -56,6 +57,13 @@
       <a href="#contact" class="nav-contact"
         >Let’s talk <span aria-hidden="true">↗</span></a
       >
+      <button
+        class="command-trigger"
+        data-command-trigger
+        aria-label="Quick navigation (Control or Command K)"
+      >
+        <span aria-hidden="true">⌘</span><kbd>K</kbd>
+      </button>
       <button
         class="menu-toggle"
         aria-label="Open navigation"
@@ -94,6 +102,13 @@
                 >Beyond limits.</span
               >
             </h1>
+            <p class="typewriter-row">
+              <span aria-hidden="true" class="typewriter-symbol">⌘</span
+              ><span id="typed-prefix" aria-hidden="true"></span>
+              <span id="typed-text" aria-hidden="true"></span
+              ><span class="type-caret" aria-hidden="true"></span
+              ><span id="typed-accessible" class="sr-only"></span>
+            </p>
             <p id="hero-intro" class="hero-description"></p>
             <div class="hero-actions">
               <a class="button button-primary" href="#research"
@@ -151,9 +166,23 @@
         <div class="hero-bottom">
           <div class="hero-affiliations">
             <span class="mono">CURRENTLY AT</span
-            ><strong>BITS Pilani<span>, Dubai</span></strong
+            ><span class="hero-bits-brand"
+              ><img
+                class="bits-seal"
+                src="./assets/bits-logo.jpg"
+                alt=""
+                width="38"
+                height="38"
+              /><strong>BITS Pilani<span>, Dubai</span></strong></span
             ><span class="divider"></span><span class="mono">PREVIOUSLY</span
-            ><strong class="emirates-word">Emirates</strong>
+            ><span class="logo-crop logo-crop-small"
+              ><img
+                class="emirates-logo"
+                src="./assets/emirates-logo.webp"
+                alt="Emirates"
+                width="768"
+                height="768"
+            /></span>
           </div>
           <a href="#about" class="scroll-link mono"
             >SCROLL TO EXPLORE <span>↓</span></a
@@ -209,8 +238,14 @@
           </div>
           <aside class="education-card">
             <div class="education-head">
-              <span class="mini-icon" aria-hidden="true">⌘</span
-              ><span class="mono">EDUCATION</span
+              <img
+                id="education-logo"
+                class="bits-seal"
+                src="./assets/bits-logo.jpg"
+                alt="BITS Pilani emblem"
+                width="56"
+                height="56"
+              /><span class="mono">EDUCATION</span
               ><span class="status-dot"></span>
             </div>
             <h3 id="education-name"></h3>
@@ -289,13 +324,23 @@
                 Software intelligence
               </button>
             </div>
-            <span class="mono publication-note">PAPERS UNDER PUBLICATION</span>
+            <label class="paper-search"
+              ><span aria-hidden="true">⌕</span
+              ><span class="sr-only">Search research papers</span
+              ><input
+                id="paper-search"
+                type="search"
+                placeholder="Find a paper…"
+                maxlength="200"
+                autocomplete="off"
+            /></label>
           </div>
-          <div
-            id="publication-list"
-            class="publication-list"
-            aria-live="polite"
-          ></div>
+          <p
+            id="research-results-status"
+            class="research-results-status"
+            role="status"
+          ></p>
+          <div id="publication-list" class="publication-list"></div>
           <p class="research-footnote">
             <span class="status-dot"></span> Full papers and publication links
             will be added as they become available.
@@ -412,9 +457,13 @@
             />
             or an interesting idea. I’d love to hear from you.
           </p>
-          <a id="contact-email" class="button button-primary"
-            >Get in touch <span aria-hidden="true">↗</span></a
-          >
+          <div class="contact-actions">
+            <a id="contact-email" class="button button-primary"
+              >Get in touch <span aria-hidden="true">↗</span></a
+            ><button id="copy-email" class="copy-email">
+              <span aria-hidden="true">⧉</span> Copy email
+            </button>
+          </div>
         </div>
         <div class="contact-links" id="contact-links"></div>
       </section>
@@ -435,6 +484,57 @@
       </div>
       <div id="dialog-content"></div>
     </dialog>
+    <dialog id="command-dialog" aria-labelledby="command-title">
+      <div class="command-heading">
+        <span class="command-orbit" aria-hidden="true">⌘</span>
+        <div>
+          <h2 id="command-title">Explore the portfolio</h2>
+          <p>Jump to a section, paper, or project.</p>
+        </div>
+        <button id="command-close" aria-label="Close quick navigation">
+          <kbd>Esc</kbd>
+        </button>
+      </div>
+      <div class="command-input-wrap">
+        <span aria-hidden="true">⌕</span
+        ><input
+          id="command-search"
+          type="search"
+          placeholder="Where would you like to go?"
+          autocomplete="off"
+          maxlength="200"
+          aria-label="Search portfolio navigation"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="true"
+          aria-controls="command-results"
+        />
+      </div>
+      <div
+        id="command-results"
+        role="listbox"
+        aria-label="Navigation results"
+      ></div>
+      <p id="command-status" class="sr-only" role="status"></p>
+      <div class="command-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> to explore</span
+        ><span><kbd>↵</kbd> to select</span><span><kbd>Esc</kbd> to close</span>
+      </div>
+    </dialog>
+    <div class="utility-dock" aria-label="Portfolio controls">
+      <button
+        id="global-motion"
+        aria-pressed="false"
+        aria-label="Pause visual effects"
+      >
+        <span aria-hidden="true">◉</span
+        ><span class="motion-label">Motion on</span></button
+      ><span class="dock-divider" aria-hidden="true"></span
+      ><button data-command-trigger aria-label="Open quick navigation">
+        <span aria-hidden="true">⌘</span><kbd>K</kbd></button
+      ><a href="#home" aria-label="Back to top">↑</a>
+    </div>
+    <div id="toast" role="status" class="toast"></div>
     <noscript
       ><div class="noscript-note">
         Enable JavaScript to see research and project details. Contact Riyan at

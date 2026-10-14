@@ -2,6 +2,8 @@
 
 A space-inspired portfolio with a reflective WebGL sculpture, orbital satellites, a layered star field, glass panels, perspective card interactions, filterable research, and project detail dialogs.
 
+The hero cycles through editable interests with typing and backspacing. **Ctrl/⌘K** opens a searchable quick-jump menu for sections, papers, projects, and copying your email. Papers support combined text search and category filters; project dialogs include interactive architecture walkthroughs. A floating control dock pauses visual effects everywhere and remembers the preference on the visitor's device. Reduced-motion preferences are respected, and the Dubai clock uses the configured time zone.
+
 ## Start locally
 
 On this Windows computer, double-click **`Start-Portfolio.cmd`**, then open http://127.0.0.1:4173. The launcher can use the existing Codex Node runtime when Node.js is not on PATH. Keep the terminal open while previewing the site.
@@ -18,20 +20,24 @@ Open http://127.0.0.1:4173. No dependency installation is needed. JavaScript mod
 
 **Start with [`dist/content.js`](dist/content.js).** All personal information, paper descriptions, statuses, conference details, project links, technologies, experience, honors, and leadership roles live here. The comments describe how to add publication URLs. Save and refresh to see changes.
 
-| File                    | Purpose                                               |
-| ----------------------- | ----------------------------------------------------- |
-| `dist/content.js`       | Your editable portfolio data                          |
-| `dist/index.html`       | Section layout, headline, navigation, SEO metadata    |
-| `dist/styles.css`       | Theme tokens, component styles, responsive layouts    |
-| `dist/space.css`        | Space palette, glass surfaces, and visual effects     |
-| `dist/space-effects.js` | Star field, card tilt, and entrance transitions       |
-| `dist/app.js`           | Content rendering, filtering, dialogs, navigation     |
-| `dist/neural-scene.js`  | Three.js sculpture, lighting, orbits, and interaction |
-| `dist/vendor/`          | Locally bundled Three.js 0.180.0 and its MIT license  |
-| `dist/assets/`          | Favicon and social sharing artwork                    |
-| `scripts/serve.mjs`     | Small local development server                        |
-| `scripts/check.mjs`     | Content and asset validation                          |
-| `.openai/hosting.json`  | Sites hosting configuration and project identity      |
+| File                      | Purpose                                                        |
+| ------------------------- | -------------------------------------------------------------- |
+| `dist/content.js`         | Your editable portfolio data                                   |
+| `dist/index.html`         | Section layout, headline, navigation, SEO metadata             |
+| `dist/styles.css`         | Theme tokens, component styles, responsive layouts             |
+| `dist/space.css`          | Space palette, glass surfaces, and visual effects              |
+| `dist/space-effects.js`   | Star field, card tilt, and entrance transitions                |
+| `dist/app.js`             | Content rendering, filtering, dialogs, navigation              |
+| `dist/features.js`        | Typing, quick navigation, clock, clipboard, motion preferences |
+| `dist/features.css`       | Logo presentation and interaction styles                       |
+| `dist/project-details.js` | Project tabs and workflow walkthroughs                         |
+| `dist/utils.js`           | Shared HTML escaping                                           |
+| `dist/neural-scene.js`    | Three.js sculpture, lighting, orbits, and interaction          |
+| `dist/vendor/`            | Locally bundled Three.js 0.180.0 and its MIT license           |
+| `dist/assets/`            | Favicon and social sharing artwork                             |
+| `scripts/serve.mjs`       | Small local development server                                 |
+| `scripts/check.mjs`       | Content and asset validation                                   |
+| `.openai/hosting.json`    | Sites hosting configuration and project identity               |
 
 ### Add a paper
 
@@ -39,7 +45,13 @@ Add an object to `publications` in `content.js`. Use a unique `id`. Available ca
 
 ### Add a project
 
-Add an object to `projects` with an ID, name, description, details, tags, GitHub link, and feature list. New projects use the retrieval illustration by default; customize `projectVisual()` in `app.js` to add a bespoke illustration.
+Add an object to `projects` with an ID, name, description, details, tags, GitHub link, feature list, and `workflow` array. Each workflow stage has a `name`, `description`, and `output`; these power the interactive System flow tab. New projects use the retrieval illustration by default; customize `projectVisual()` in `app.js` to add a bespoke illustration.
+
+### Typing, branding, and preferences
+
+Edit `profile.typedPrefix` and `profile.typedPhrases` to change the rotating sentence. Edit `profile.timezone` to change the clock. `profile.education.logo` and each experience item's `logo` point to local assets. The provided Emirates and BITS originals remain at the project root, with deployed copies in `dist/assets/`. Their presentation is controlled in `features.css`; the original images are not altered.
+
+Motion controls pause the 3D scene, stars, floating labels, and typing. The preference is stored locally under `portfolio:motion-paused`. Search, contact links, dialogs, and the clock continue to work with motion paused. The typewriter has a static accessible description so screen readers do not announce every character.
 
 ### Change the design
 

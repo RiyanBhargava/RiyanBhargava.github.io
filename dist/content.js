@@ -8,6 +8,14 @@ export const profile = {
   name: "Riyan Bhargava",
   role: "AI researcher & aspiring AI engineer",
   location: "Dubai, UAE",
+  timezone: "Asia/Dubai",
+  typedPrefix: "I work on",
+  typedPhrases: [
+    "persistent agent memory.",
+    "trustworthy AI systems.",
+    "production RAG pipelines.",
+    "multi-agent applications.",
+  ],
   email: "f20230115@dubai.bits-pilani.ac.in",
   phone: "+971 56 867 1639",
   phoneHref: "+971568671639",
@@ -19,6 +27,7 @@ export const profile = {
     "I’m a Computer Science undergraduate at BITS Pilani, Dubai, working at the intersection of AI research and engineering. My research explores persistent agent memory, trustworthy tool use, and fair deep learning. I also build the systems around the models—from retrieval pipelines to multi-agent applications.",
   education: {
     institution: "BITS Pilani, Dubai",
+    logo: "./assets/bits-logo.jpg",
     degree: "B.E. in Computer Science",
     period: "September 2023 — Present",
     cgpa: "9.12",
@@ -151,6 +160,26 @@ export const projects = [
       "Structured agent state with Pydantic",
       "Generated file inspection and browser previews",
     ],
+    workflow: [
+      {
+        name: "Planner",
+        description:
+          "Turns a natural-language request into a structured plan, identifying what the application needs to do.",
+        output: "Structured application plan",
+      },
+      {
+        name: "Architect",
+        description:
+          "Breaks the plan into implementation tasks and a project structure for the coding agent to follow.",
+        output: "Implementation tasks and file structure",
+      },
+      {
+        name: "Coder",
+        description:
+          "Uses the plan and tasks to create project files in the generated workspace. The local studio lets users inspect files and preview browser applications.",
+        output: "Generated project files",
+      },
+    ],
   },
   {
     id: "rag",
@@ -168,6 +197,32 @@ export const projects = [
       "Hybrid retrieval and reranking",
       "Source-grounded answers and retrieval retries",
       "Persistent storage, tracing, and evaluation",
+    ],
+    workflow: [
+      {
+        name: "Ingest",
+        description:
+          "Parses uploaded documents into searchable passages and stores text, metadata, and vectors persistently.",
+        output: "Indexed passages and metadata",
+      },
+      {
+        name: "Retrieve",
+        description:
+          "Combines keyword and vector retrieval, reranks candidate passages, and can conditionally rewrite a search when the evidence is insufficient.",
+        output: "Ranked source excerpts",
+      },
+      {
+        name: "Ground",
+        description:
+          "Uses the selected evidence to generate a supported response with source references, refusing requests that lack sufficient evidence.",
+        output: "Source-grounded answer",
+      },
+      {
+        name: "Observe",
+        description:
+          "Makes execution inspectable through LangSmith traces, health endpoints, metrics, and retrieval evaluation.",
+        output: "Traces, metrics, and evaluation signals",
+      },
     ],
   },
 ];
@@ -196,6 +251,7 @@ export const learning = [
 export const experience = [
   {
     company: "Emirates",
+    logo: "./assets/emirates-logo.webp",
     role: "Software Engineering Intern",
     period: "June — August 2025",
     summary: "Applied AI engineering in the world of aviation.",

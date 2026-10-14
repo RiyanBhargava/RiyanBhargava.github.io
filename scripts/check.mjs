@@ -6,6 +6,23 @@ import { profile, publications, projects, learning } from "../dist/content.js";
 // Content checks catch the edits most likely to break a personal portfolio.
 assert.ok(profile.email.includes("@"));
 assert.ok(profile.education.cgpa);
+assert.ok(
+  profile.typedPhrases.length &&
+    profile.typedPhrases.every(
+      (phrase) => typeof phrase === "string" && phrase.trim(),
+    ),
+);
+new Intl.DateTimeFormat("en-GB", { timeZone: profile.timezone }).format(
+  new Date(),
+);
+for (const project of projects) {
+  assert.ok(project.workflow.length);
+  assert.ok(
+    project.workflow.every(
+      (step) => step.name && step.description && step.output,
+    ),
+  );
+}
 assert.equal(
   new Set(publications.map((p) => p.id)).size,
   publications.length,
@@ -41,6 +58,10 @@ for (const entry of [
   "styles.css",
   "space.css",
   "space-effects.js",
+  "features.js",
+  "features.css",
+  "project-details.js",
+  "utils.js",
   "vendor/three.module.min.js",
   "vendor/three.core.min.js",
   "vendor/THREE-LICENSE.txt",
@@ -49,6 +70,8 @@ for (const entry of [
   "neural-scene.js",
   "assets/favicon.svg",
   "assets/social-card.png",
+  "assets/emirates-logo.webp",
+  "assets/bits-logo.jpg",
 ])
   assert.ok(files.includes(entry), `Missing asset: ${entry}`);
 const html = await readFile(new URL("index.html", dist), "utf8");
