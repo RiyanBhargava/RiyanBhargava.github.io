@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Riyan Bhargava's research and engineering portfolio. Zero runtime dependencies.",
+  "description": "Riyan Bhargava's space-inspired research portfolio. Static site with locally bundled Three.js.",
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "start": "node scripts/serve.mjs",

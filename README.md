@@ -1,6 +1,6 @@
 # Riyan Bhargava — Research & Engineering Portfolio
 
-A responsive, custom-designed portfolio with an interactive 3D particle sculpture, filterable research, project detail dialogs, education, experience, skills, awards, leadership, and contact links.
+A space-inspired portfolio with a reflective WebGL sculpture, orbital satellites, a layered star field, glass panels, perspective card interactions, filterable research, and project detail dialogs.
 
 ## Start locally
 
@@ -18,17 +18,20 @@ Open http://127.0.0.1:4173. No dependency installation is needed. JavaScript mod
 
 **Start with [`dist/content.js`](dist/content.js).** All personal information, paper descriptions, statuses, conference details, project links, technologies, experience, honors, and leadership roles live here. The comments describe how to add publication URLs. Save and refresh to see changes.
 
-| File                   | Purpose                                            |
-| ---------------------- | -------------------------------------------------- |
-| `dist/content.js`      | Your editable portfolio data                       |
-| `dist/index.html`      | Section layout, headline, navigation, SEO metadata |
-| `dist/styles.css`      | Theme tokens, component styles, responsive layouts |
-| `dist/app.js`          | Content rendering, filtering, dialogs, navigation  |
-| `dist/neural-scene.js` | Interactive 3D canvas sculpture                    |
-| `dist/assets/`         | Favicon and social sharing artwork                 |
-| `scripts/serve.mjs`    | Small local development server                     |
-| `scripts/check.mjs`    | Content and asset validation                       |
-| `.openai/hosting.json` | Sites hosting configuration and project identity   |
+| File                    | Purpose                                               |
+| ----------------------- | ----------------------------------------------------- |
+| `dist/content.js`       | Your editable portfolio data                          |
+| `dist/index.html`       | Section layout, headline, navigation, SEO metadata    |
+| `dist/styles.css`       | Theme tokens, component styles, responsive layouts    |
+| `dist/space.css`        | Space palette, glass surfaces, and visual effects     |
+| `dist/space-effects.js` | Star field, card tilt, and entrance transitions       |
+| `dist/app.js`           | Content rendering, filtering, dialogs, navigation     |
+| `dist/neural-scene.js`  | Three.js sculpture, lighting, orbits, and interaction |
+| `dist/vendor/`          | Locally bundled Three.js 0.180.0 and its MIT license  |
+| `dist/assets/`          | Favicon and social sharing artwork                    |
+| `scripts/serve.mjs`     | Small local development server                        |
+| `scripts/check.mjs`     | Content and asset validation                          |
+| `.openai/hosting.json`  | Sites hosting configuration and project identity      |
 
 ### Add a paper
 
@@ -40,9 +43,9 @@ Add an object to `projects` with an ID, name, description, details, tags, GitHub
 
 ### Change the design
 
-Theme colors and fonts are CSS custom properties at the top of `styles.css`. The layout supports desktop, tablet, and mobile. The canvas respects reduced-motion preferences, can be paused, and stops running offscreen or in hidden tabs. All substantive content is independent of the canvas.
+The active color palette is at the top of `space.css`; base typography and layout tokens are in `styles.css`. The layout supports desktop, tablet, and mobile. The scene respects reduced-motion preferences, can be paused, and stops running offscreen or in hidden tabs. Its pause button also pauses the star field and floating labels. On devices without WebGL, a CSS planet illustration appears. All substantive content is independent of the canvas.
 
-Fonts load from Google Fonts, with local sans-serif fallbacks. Everything else is served from `dist/`; the site has no JavaScript framework, package dependencies, trackers, API keys, or backend requirements.
+Fonts load from Google Fonts, with local sans-serif fallbacks. Everything else is served from `dist/`, including the pinned Three.js library. The site needs no package installation, JavaScript framework, API keys, trackers, or backend. Do not format or edit the minified files in `vendor/`; their license is retained alongside them.
 
 ### Publishing
 

@@ -39,10 +39,16 @@ assert.ok(
 for (const entry of [
   "index.html",
   "styles.css",
+  "space.css",
+  "space-effects.js",
+  "vendor/three.module.min.js",
+  "vendor/three.core.min.js",
+  "vendor/THREE-LICENSE.txt",
   "app.js",
   "content.js",
   "neural-scene.js",
   "assets/favicon.svg",
+  "assets/social-card.png",
 ])
   assert.ok(files.includes(entry), `Missing asset: ${entry}`);
 const html = await readFile(new URL("index.html", dist), "utf8");
