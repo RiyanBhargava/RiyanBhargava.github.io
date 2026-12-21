@@ -2630,7 +2630,7 @@ html.is-booting .hud {
 }
 
 /* ==========================================================================
-   14. Hero face-scan card
+   14. Hero portrait card
    ========================================================================== */
 
 .logo-mark {
@@ -2746,77 +2746,6 @@ html.is-booting .hud {
   22% { opacity: 0.9; transform: translateY(560%); }
   23%, 100% { opacity: 0; transform: translateY(560%); }
 }
-.scan__mesh {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  transform: translateZ(40px);
-  pointer-events: none;
-}
-.scan__lines {
-  fill: none;
-  stroke: rgba(94, 242, 255, 0.75);
-  stroke-width: 1.4;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  filter: drop-shadow(0 0 4px rgba(94, 242, 255, 0.8));
-}
-.is-ready .scan__lines {
-  animation: mesh-draw 1.5s var(--ease) 1.9s forwards, mesh-fade 1.2s ease 5.5s forwards;
-}
-@keyframes mesh-draw {
-  to { stroke-dashoffset: 0; }
-}
-@keyframes mesh-fade {
-  to { stroke-dashoffset: 0; opacity: 0.32; }
-}
-.scan__dots circle {
-  fill: #dffcff;
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: scale(0);
-  transition: opacity 0.4s, transform 0.5s var(--ease);
-}
-.is-ready .scan__dots circle {
-  opacity: 1;
-  transform: scale(1);
-}
-.scan__dots circle:nth-child(3n) { transition-delay: 2.1s; }
-.scan__dots circle:nth-child(3n + 1) { transition-delay: 2.3s; }
-.scan__dots circle:nth-child(3n + 2) { transition-delay: 2.5s; }
-.scan.is-locked .scan__dots circle {
-  animation: dot 2.6s ease-in-out infinite;
-}
-.scan.is-locked .scan__dots circle:nth-child(2n) {
-  animation-delay: 1.3s;
-}
-@keyframes dot {
-  50% { opacity: 0.35; }
-}
-.scan__box path {
-  fill: none;
-  stroke: var(--cyan);
-  stroke-width: 4;
-  stroke-linecap: round;
-}
-.scan__box {
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: scale(1.7);
-  opacity: 0;
-  transition: transform 0.9s var(--ease) 2.3s, opacity 0.5s 2.3s;
-}
-.is-ready .scan__box {
-  transform: scale(1);
-  opacity: 1;
-}
-.scan.is-locked .scan__box path {
-  stroke: var(--lime);
-  transition: stroke 0.4s;
-}
 .scan__id {
   position: absolute;
   left: -7%;
@@ -2848,7 +2777,7 @@ html.is-booting .hud {
   display: flex;
   align-items: center;
   gap: 7px;
-  color: var(--amber);
+  color: var(--lime);
 }
 .scan__status i {
   width: 7px;
@@ -2856,17 +2785,7 @@ html.is-booting .hud {
   border-radius: 50%;
   background: currentColor;
   box-shadow: 0 0 8px currentColor;
-  animation: blink 0.8s steps(1) infinite;
-}
-.scan.is-locked .scan__status {
-  color: var(--lime);
-}
-.scan.is-locked .scan__status i {
-  animation: none;
-}
-.scan__match b {
-  color: var(--cyan);
-  font-weight: 500;
+  animation: blink 2s infinite;
 }
 .scan__chip {
   position: absolute;
@@ -3007,7 +2926,7 @@ html.is-booting .hud {
   position: relative;
   flex: 1 1 100%;
   margin: -12px -12px 6px;
-  aspect-ratio: 16 / 7;
+  aspect-ratio: 4 / 3;
   border-radius: 16px;
   overflow: hidden;
 }
@@ -3015,7 +2934,7 @@ html.is-booting .hud {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 45%;
+  object-position: 50% 0%;
 }
 .edu__banner::after {
   content: "";
@@ -3034,49 +2953,30 @@ html.is-booting .hud {
 }
 
 /* ==========================================================================
-   16. Emirates
+   16. Experience header card
    ========================================================================== */
 
-.sec-title--ek em {
-  background: linear-gradient(100deg, #ff4d55, #d71a21 45%, #e3b35c);
-  -webkit-background-clip: text;
-  background-clip: text;
-}
 .ek {
   position: relative;
   display: flex;
   align-items: center;
   gap: clamp(20px, 3vw, 44px);
-  margin-bottom: clamp(40px, 5vw, 70px);
-  padding: clamp(22px, 3vw, 40px);
-  border-radius: 32px;
-  overflow: hidden;
-  background:
-    radial-gradient(120% 140% at 0% 0%, rgba(215, 26, 33, 0.28), transparent 55%),
-    radial-gradient(90% 120% at 100% 100%, rgba(227, 179, 92, 0.16), transparent 60%),
-    rgba(12, 10, 16, 0.92);
-  border: 1px solid rgba(227, 179, 92, 0.35);
-  box-shadow: 0 30px 80px -30px rgba(215, 26, 33, 0.45);
-}
-.ek::after {
-  content: "EMIRATES";
-  position: absolute;
-  right: -1%;
-  bottom: -18%;
-  font: 900 clamp(80px, 13vw, 220px) / 1 var(--display);
-  color: rgba(255, 255, 255, 0.035);
-  pointer-events: none;
+  margin-bottom: clamp(32px, 4vw, 52px);
+  padding: clamp(18px, 2.2vw, 28px);
+  border-radius: 24px;
+  background: rgba(12, 15, 30, 0.85);
+  border: 1px solid var(--line-2);
 }
 .ek__logo {
   flex: none;
-  width: clamp(92px, 10vw, 140px);
+  width: clamp(64px, 6vw, 84px);
   aspect-ratio: 1;
   display: grid;
   place-items: center;
-  border-radius: 26px;
+  border-radius: 18px;
   overflow: hidden;
   background: #000;
-  box-shadow: 0 0 0 1px rgba(227, 179, 92, 0.6), 0 20px 50px -10px rgba(215, 26, 33, 0.55);
+  box-shadow: 0 0 0 1px var(--line-2);
 }
 .ek__logo img {
   width: 100%;
@@ -3095,34 +2995,29 @@ html.is-booting .hud {
   gap: 8px;
   font-size: 11px;
   letter-spacing: 0.2em;
-  color: #e3b35c;
+  color: var(--mute);
 }
 .ek__kicker i {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #ff4d55;
-  box-shadow: 0 0 10px #ff4d55;
+  background: var(--amber);
+  box-shadow: 0 0 8px var(--amber);
 }
 .ek__name {
-  font: 800 clamp(44px, 6.4vw, 104px) / 0.95 var(--display);
-  letter-spacing: -0.01em;
-  background: linear-gradient(100deg, #fff 30%, #ffd9a0 70%, #e3b35c);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font: 700 clamp(26px, 2.6vw, 38px) / 1.05 var(--display);
 }
 .ek__role {
-  font-size: clamp(16px, 1.6vw, 22px);
-  color: var(--ink);
+  font-size: clamp(15px, 1.2vw, 17px);
+  color: var(--ink-2);
 }
 .ek__role span {
   color: var(--dim);
   margin: 0 4px;
 }
 .ek__role b {
-  font-weight: 600;
-  color: #ffb3a0;
+  font-weight: 500;
+  color: var(--ink);
 }
 .ek__meta {
   font-size: 12px;
@@ -3147,8 +3042,12 @@ html.is-booting .hud {
   }
   .scan__id {
     left: 4%;
-    top: 4%;
+    top: auto;
+    bottom: 4%;
     padding: 9px 12px;
+  }
+  .scan__chip {
+    display: none;
   }
   .scan__id > b {
     font-size: 14px;
@@ -3174,7 +3073,7 @@ html.is-booting .hud {
     align-items: flex-start;
   }
   .ek__logo {
-    width: 84px;
+    width: 64px;
   }
   .deck__stack {
     width: 76%;
