@@ -12,18 +12,19 @@
     <meta property="og:title" content="Riyan Bhargava — AI Research & Engineering" />
     <meta property="og:description" content="Exploring how intelligent systems remember, reason, and earn our trust." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://riyanbhargava.github.io/assets/social-card.png" />
+    <meta property="og:image" content="https://riyanbhargava.github.io/assets/social-card.jpg" />
     <meta property="og:url" content="https://riyanbhargava.github.io/" />
     <link rel="canonical" href="https://riyanbhargava.github.io/" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="icon" type="image/jpeg" href="./assets/avatar.jpg" />
+    <link rel="apple-touch-icon" href="./assets/avatar.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Tektur:wght@400;500;600;700;800;900&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap"
     />
-    <link rel="preload" as="image" href="./assets/riyan.jpg" />
+    <link rel="preload" as="image" href="./assets/riyan-hero.jpg" />
     <link rel="stylesheet" href="./css/main.css" />
   </head>
   <body>
@@ -34,7 +35,7 @@
         <ol class="boot__log" id="bootLog"></ol>
         <div class="boot__count"><span id="bootPct">000</span><small>%</small></div>
         <div class="boot__bar"><i id="bootBar"></i></div>
-        <div class="boot__bottom"><span>INITIALISING HOLOGRAM</span><span>CLICK TO SKIP</span></div>
+        <div class="boot__bottom"><span>INITIALISING VISION</span><span>CLICK TO SKIP</span></div>
       </div>
     </div>
 
@@ -43,7 +44,6 @@
     <div class="bg-aurora" aria-hidden="true"></div>
     <div class="bg-grid" aria-hidden="true"></div>
     <div class="bg-vignette" aria-hidden="true"></div>
-    <div class="grain" aria-hidden="true"></div>
 
     <div class="cursor" aria-hidden="true">
       <div class="cursor__dot"></div>
@@ -54,7 +54,7 @@
 
     <header class="nav" id="nav">
       <a class="nav__logo" href="#home" aria-label="Riyan Bhargava — back to top" data-magnetic>
-        <span class="logo-mark"><b>R</b><b>B</b></span><span class="logo-dot"></span>
+        <span class="logo-mark"><img src="./assets/avatar.jpg" alt="" width="40" height="40" /></span><span class="logo-text">Riyan<b>.</b></span>
       </a>
       <nav class="nav__links" aria-label="Primary">
         <a href="#about" data-scramble><i>01</i>About</a>
@@ -93,7 +93,7 @@
 
     <main id="main">
       <!-- HERO -->
-      <section class="hero section" id="home" data-shape="portrait" data-label="Hello">
+      <section class="hero section" id="home" data-shape="halo" data-label="Hello">
         <div class="hero__copy">
           <p class="chip chip--status intro" style="--d: 0"><span class="pulse"></span><span id="heroStatus"></span></p>
           <p class="hero__hello intro" style="--d: 1" aria-hidden="true"><span class="mono">// hello, world —</span> I’m</p>
@@ -113,21 +113,48 @@
           <dl class="hero__stats intro" style="--d: 6" id="heroStats"></dl>
         </div>
 
-        <div class="hero__stage" data-stage="portrait">
-          <img class="hero__fallback" id="heroFallback" alt="" />
+        <div class="hero__stage" data-stage="halo">
+          <div class="scan" id="scan">
+            <div class="scan__card" id="scanCard">
+              <div class="scan__media">
+                <img class="scan__img" id="heroPhoto" alt="" fetchpriority="high" />
+                <div class="scan__grade" aria-hidden="true"></div>
+                <div class="scan__beam" aria-hidden="true"></div>
+              </div>
+              <svg class="scan__mesh" viewBox="0 0 880 1100" aria-hidden="true">
+                <g class="scan__box">
+                  <path d="M420 85V25h60M610 25h60v60M670 300v60h-60M480 360h-60v-60" />
+                </g>
+                <path
+                  class="scan__lines"
+                  pathLength="1"
+                  d="M432 240L440 280L462 318L495 340L528 345L565 338L612 318L640 282L652 240M442 200L487 212L533 205L583 210L645 198M487 212L533 255L583 210M533 205L533 255M515 262L533 255L553 262M497 285L525 288L557 284M515 262L497 285M553 262L557 284M525 288L528 345M462 318L497 285M612 318L557 284M432 240L487 212M652 240L583 210M440 280L515 262M640 282L553 262"
+                />
+                <g class="scan__dots">
+                  <circle cx="432" cy="240" r="4" /><circle cx="440" cy="280" r="4" /><circle cx="462" cy="318" r="4" />
+                  <circle cx="495" cy="340" r="4" /><circle cx="528" cy="345" r="4" /><circle cx="565" cy="338" r="4" />
+                  <circle cx="612" cy="318" r="4" /><circle cx="640" cy="282" r="4" /><circle cx="652" cy="240" r="4" />
+                  <circle cx="442" cy="200" r="4" /><circle cx="487" cy="212" r="5" /><circle cx="533" cy="205" r="4" />
+                  <circle cx="583" cy="210" r="5" /><circle cx="645" cy="198" r="4" /><circle cx="533" cy="255" r="5" />
+                  <circle cx="515" cy="262" r="3.5" /><circle cx="553" cy="262" r="3.5" /><circle cx="497" cy="285" r="4" />
+                  <circle cx="525" cy="288" r="4" /><circle cx="557" cy="284" r="4" />
+                </g>
+              </svg>
+              <div class="scan__id">
+                <span class="scan__status"><i></i><span id="scanStatus">SCANNING</span></span>
+                <b>RIYAN BHARGAVA</b>
+                <span class="scan__match">MATCH <b id="scanMatch">00.0</b>%</span>
+              </div>
+              <div class="scan__chip scan__chip--a"><span>ROLE</span>AI Researcher</div>
+              <div class="scan__chip scan__chip--b"><span>FOCUS</span>AI &amp; ML Engineering</div>
+              <div class="scan__chip scan__chip--c"><span>EX</span>Emirates · Automation</div>
+            </div>
+          </div>
           <div class="frame"><i></i><i></i><i></i><i></i></div>
-          <div class="stage-tag stage-tag--tl intro" style="--d: 7">
-            <b>SUBJ_01 // RIYAN.B</b><span>HOLOGRAPHIC RECONSTRUCTION</span>
-          </div>
-          <div class="stage-tag stage-tag--tr intro" style="--d: 8">
-            <b><span id="ptsLabel">18,000</span> PTS</b><span>DEPTH · LUMA-MAPPED</span>
-          </div>
-          <div class="stage-tag stage-tag--bl intro" style="--d: 9">
-            <b id="coords"></b><span>BITS PILANI · DUBAI</span>
-          </div>
-          <div class="stage-tag stage-tag--br intro" style="--d: 10">
-            <b>◎ HOVER TO DISTURB</b><span>CLICK ANYWHERE TO PULSE</span>
-          </div>
+          <div class="stage-tag stage-tag--tl intro" style="--d: 7"><b>SUBJ_01 // RIYAN.B</b><span>VISION · FACE-ID</span></div>
+          <div class="stage-tag stage-tag--tr intro" style="--d: 8"><b>20 LANDMARKS</b><span>LIVE · 3D</span></div>
+          <div class="stage-tag stage-tag--bl intro" style="--d: 9"><b id="coords"></b><span>BITS PILANI · DUBAI</span></div>
+          <div class="stage-tag stage-tag--br intro" style="--d: 10"><b>◎ MOVE CURSOR</b><span>CLICK ANYWHERE TO PULSE</span></div>
         </div>
 
         <a class="scroll-cue" href="#about" aria-label="Scroll to About"><span>SCROLL TO INITIALISE</span><i></i></a>
@@ -142,22 +169,12 @@
           <h2 class="sec-title" data-reveal>The human <em>behind</em> the signal.</h2>
         </header>
         <div class="about">
-          <figure class="photo" data-tilt data-cursor="Hi!">
-            <div class="photo__media">
-              <img id="aboutPhoto" alt="" loading="lazy" />
-              <div class="photo__glitch" aria-hidden="true"></div>
-              <div class="photo__glitch photo__glitch--b" aria-hidden="true"></div>
-              <div class="photo__lines" aria-hidden="true"></div>
-              <div class="photo__sweep" aria-hidden="true"></div>
-            </div>
-            <div class="photo__hud" aria-hidden="true">
-              <span class="rec"><i></i>REC</span>
-              <span>CAM_02 · F/2.8</span>
-              <span id="frameCount">00:00:00:00</span>
-            </div>
-            <div class="frame"><i></i><i></i><i></i><i></i></div>
-            <figcaption id="photoCaption"></figcaption>
-          </figure>
+          <div class="deck" id="deck" data-cursor="Next" data-no-pulse>
+            <p class="deck__label mono"><span>FIELD LOG</span><span id="deckCount">01 / 03</span></p>
+            <div class="deck__stack" id="deckStack"></div>
+            <p class="deck__caption" id="deckCaption" aria-live="polite"></p>
+            <div class="deck__dots" id="deckDots"></div>
+          </div>
           <div class="about__body">
             <p class="statement" id="statement"></p>
             <p class="about__text" id="aboutText" data-reveal></p>
@@ -210,7 +227,7 @@
       <section class="section" id="experience" data-shape="globe" data-label="Experience">
         <header class="sec-head">
           <p class="sec-head__meta"><span>04</span><i></i><span>Experience</span></p>
-          <h2 class="sec-title" data-reveal>Cleared for <em>take-off</em>.</h2>
+          <h2 class="sec-title sec-title--ek" data-reveal>Engineered at <em>Emirates</em>.</h2>
         </header>
         <div class="xp" id="xp"></div>
       </section>

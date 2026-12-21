@@ -30,8 +30,8 @@ function renderHero() {
   $("#heroRole").innerHTML = `${esc(profile.role)} <span class="sep">/</span> ${esc(profile.location)}`;
   $("#typedPrefix").textContent = profile.typedPrefix;
   $("#coords").textContent = profile.coordinates;
-  $("#heroFallback").src = profile.photo;
-  $("#heroFallback").alt = profile.photoAlt;
+  $("#heroPhoto").src = profile.photo;
+  $("#heroPhoto").alt = profile.photoAlt;
   const venues = new Set(publications.map((p) => p.venue).filter(Boolean)).size;
   const stats = [
     [profile.education.cgpa, "CGPA", 2],
@@ -47,12 +47,51 @@ function renderHero() {
   $("#band").innerHTML = chunk + chunk + chunk;
 }
 
+/** About: a fanned 3D deck of photos; click/tap or use arrow keys to cycle. */
+function renderDeck() {
+  const items = profile.gallery || [];
+  const deck = $("#deck");
+  if (!items.length) {
+    deck.hidden = true;
+    return;
+  }
+  $("#deckStack").innerHTML = items
+    .map(
+      (g, i) => `<figure class="deck__card" data-i="${i}">
+        <img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy" />
+        <span class="deck__tag mono">${pad(i + 1)} · ${esc(g.tag)}</span>
+      </figure>`,
+    )
+    .join("");
+  $("#deckDots").innerHTML = items.map((_, i) => `<button aria-label="Show photo ${i + 1}" data-i="${i}"></button>`).join("");
+  const cards = $$(".deck__card", deck);
+  const dots = $$("#deckDots button");
+  let top = 0;
+  const show = (n) => {
+    top = (n + items.length) % items.length;
+    cards.forEach((card, i) => card.style.setProperty("--pos", (i - top + items.length) % items.length));
+    dots.forEach((d, i) => d.classList.toggle("is-on", i === top));
+    $("#deckCount").textContent = `${pad(top + 1)} / ${pad(items.length)}`;
+    $("#deckCaption").textContent = items[top].caption;
+  };
+  show(0);
+  $("#deckStack").addEventListener("click", () => show(top + 1));
+  $("#deckDots").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (b) show(+b.dataset.i);
+  });
+  deck.tabIndex = 0;
+  deck.setAttribute("role", "group");
+  deck.setAttribute("aria-label", "Photo gallery. Use the arrow keys to browse.");
+  deck.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") show(top + 1);
+    if (e.key === "ArrowLeft") show(top - 1);
+  });
+  if (!reduced) setInterval(() => isVisible(deck) && !deck.matches(":hover") && show(top + 1), 4500);
+}
+
 function renderAbout() {
-  const img = $("#aboutPhoto");
-  img.src = profile.photo;
-  img.alt = profile.photoAlt;
-  $$(".photo__glitch").forEach((g) => (g.style.backgroundImage = `url("${profile.photo}")`));
-  $("#photoCaption").innerHTML = `<span class="mono">FIELD LOG</span>${esc(profile.photoCaption)}`;
+  renderDeck();
   $("#statement").innerHTML = profile.intro
     .split(" ")
     .map((w) => `<span class="w">${esc(w)}</span>`)
@@ -60,7 +99,7 @@ function renderAbout() {
   $("#aboutText").textContent = profile.about;
   const e = profile.education;
   const pct = Math.min(1, parseFloat(e.cgpa) / 10);
-  $("#edu").innerHTML = `
+  $("#edu").innerHTML = (e.banner ? `<figure class="edu__banner"><img src="${esc(e.banner)}" alt="${esc(e.bannerAlt || e.institution)}" loading="lazy" /><figcaption class="mono">${esc(e.institution.toUpperCase())}</figcaption></figure>` : "") + `
     <div class="edu__ring" style="--p:${pct}">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <defs><linearGradient id="ringGrad" x1="0" x2="1"><stop offset="0" stop-color="#5ef2ff"/><stop offset="1" stop-color="#9d7bff"/></linearGradient></defs>
@@ -275,32 +314,41 @@ function renderExperience() {
   $("#xp").innerHTML = experience
     .map((x) => {
       const [start, end] = x.period.split(/\s*—\s*/);
-      const acc = (x.points.map((p) => p.text).join(" ").match(/(\d+(?:\.\d+)?)%/) || [])[1];
+      const year = (x.period.match(/\d{4}/) || [""])[0];
       const bars = Array.from({ length: 46 }, () => `<i style="--w:${1 + Math.round(Math.random() * 3)}px"></i>`).join("");
-      return `<div class="xp__grid">
+      return `<div class="ek" data-reveal>
+        <div class="ek__logo">${x.logo ? `<img src="${esc(x.logo)}" alt="${esc(x.company)} logo" />` : ""}</div>
+        <div class="ek__text">
+          <p class="mono ek__kicker"><i></i>INTERNSHIP · ${esc(year)}</p>
+          <h3 class="ek__name">${esc(x.company)}</h3>
+          <p class="ek__role">${esc(x.role)}${x.department ? ` <span>·</span> <b>${esc(x.department)}</b>` : ""}</p>
+          <p class="ek__meta mono">${esc(x.location || "")}${x.location ? " · " : ""}${esc(x.period)}</p>
+        </div>
+      </div>
+      <div class="xp__grid">
         <div class="xp__left">
           <article class="pass" data-reveal data-tilt>
             <div class="pass__main">
               <div class="pass__top">
-                ${x.logo ? `<img src="${esc(x.logo)}" alt="${esc(x.company)} logo" loading="lazy" />` : ""}
-                <span class="mono">BOARDING PASS · ${esc(x.company.toUpperCase())}</span>
-                <span class="mono pass__class">CLASS: INTERN</span>
+                ${x.logo ? `<img src="${esc(x.logo)}" alt="" loading="lazy" />` : ""}
+                <span class="pass__airline">${esc(x.company.toUpperCase())}</span>
+                <span class="mono pass__class">BOARDING PASS</span>
               </div>
               <div class="pass__route">
-                <div><b>DXB</b><span>Dubai · Aviation</span></div>
+                <div><b>BPDC</b><span>BITS Pilani · Dubai</span></div>
                 <div class="pass__flight" aria-hidden="true">
                   <svg viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M4 52 Q100 -14 196 52" fill="none" stroke="currentColor" stroke-dasharray="3 5"/></svg>
                   <span class="pass__plane">✈</span>
                 </div>
-                <div><b>A.I.</b><span>Applied · Production</span></div>
+                <div><b>EK</b><span>${esc(x.department || x.company)}</span></div>
               </div>
               <dl class="pass__grid">
                 <div><dt>Passenger</dt><dd>${esc(profile.name.toUpperCase())}</dd></div>
                 <div><dt>Role</dt><dd>${esc(x.role)}</dd></div>
+                <div><dt>Department</dt><dd>${esc(x.department || "—")}</dd></div>
                 <div><dt>Departure</dt><dd>${esc(start || x.period)}</dd></div>
                 <div><dt>Arrival</dt><dd>${esc(end || "")}</dd></div>
-                ${acc ? `<div><dt>Accuracy</dt><dd class="hl">${acc}%</dd></div>` : ""}
-                <div><dt>Gate</dt><dd>NLP · ML</dd></div>
+                <div><dt>Base</dt><dd>${esc(x.location || "Dubai")}</dd></div>
               </dl>
             </div>
             <div class="pass__stub" aria-hidden="true">
@@ -314,7 +362,7 @@ function renderExperience() {
             ${x.points.map((p, i) => `<li data-reveal style="--i:${i}"><span class="mono">0${i + 1}</span><div><h4>${esc(p.title)}</h4><p>${esc(p.text)}</p></div></li>`).join("")}
           </ol>
         </div>
-        <div class="xp__right"><div class="globe-stage" data-stage="globe"><div class="frame"><i></i><i></i><i></i><i></i></div><p class="mono">DXB · 25.25°N 55.36°E<br/><span>ROUTES RENDERED LIVE</span></p></div></div>
+        <div class="xp__right"><div class="globe-stage" data-stage="globe"><div class="frame"><i></i><i></i><i></i><i></i></div><p class="mono">DXB · 25.25°N 55.36°E<br/><span>EMIRATES HUB · ROUTES LIVE</span></p></div></div>
       </div>`;
     })
     .join("");
@@ -503,6 +551,48 @@ function heroIntro() {
   });
   setTimeout(typeLoop, 900);
   setTimeout(() => countUp($("#heroStats")), 900);
+  const lock = () => {
+    $("#scan").classList.add("is-locked");
+    $("#scanStatus").textContent = "IDENTITY CONFIRMED";
+    const el = $("#scanMatch");
+    el.dataset.count = "99.7";
+    el.dataset.dec = "1";
+    countUp(el.parentElement);
+  };
+  setTimeout(lock, reduced ? 0 : 3000);
+}
+
+/** Tilt the hero card in 3D toward the cursor; layers inside sit at different depths. */
+function setupScanTilt() {
+  const card = $("#scanCard");
+  if (!finePointer || reduced || !card) return;
+  let tx = 0;
+  let ty = 0;
+  let x = 0;
+  let y = 0;
+  let running = false;
+  const step = () => {
+    x += (tx - x) * 0.08;
+    y += (ty - y) * 0.08;
+    card.style.setProperty("--ry", `${(x * 14).toFixed(2)}deg`);
+    card.style.setProperty("--rx", `${(-y * 10).toFixed(2)}deg`);
+    if (Math.abs(tx - x) + Math.abs(ty - y) > 0.001) requestAnimationFrame(step);
+    else running = false;
+  };
+  addEventListener(
+    "pointermove",
+    (e) => {
+      if (scrollY > innerHeight) return;
+      const r = card.getBoundingClientRect();
+      tx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (innerWidth / 2)));
+      ty = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (innerHeight / 2)));
+      if (!running) {
+        running = true;
+        requestAnimationFrame(step);
+      }
+    },
+    { passive: true },
+  );
 }
 
 function typeLoop() {
@@ -664,14 +754,11 @@ function setupStatement() {
 
 function setupClock() {
   const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: profile.timezone, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
-  const t0 = performance.now();
   const tick = () => {
     const s = fmt.format(new Date());
     $("#clock").textContent = s;
     const bc = $("#bootClock");
     if (bc) bc.textContent = `DXB ${s}`;
-    const f = Math.floor((performance.now() - t0) / 1000 * 24);
-    $("#frameCount").textContent = `${pad(Math.floor(f / 86400))}:${pad(Math.floor(f / 1440) % 60)}:${pad(Math.floor(f / 24) % 60)}:${pad(f % 24)}`;
   };
   tick();
   setInterval(tick, 1000);
@@ -739,15 +826,25 @@ function syncShape(force) {
 function setupScroll() {
   const hud = $("#hudScroll");
   const nav = $("#nav");
+  let queued = false;
   const onScroll = () => {
+    queued = false;
+    syncShape();
     const max = document.documentElement.scrollHeight - innerHeight;
     const p = max > 0 ? scrollY / max : 0;
     hud.textContent = pad(Math.round(p * 100), 3);
-    root.style.setProperty("--scroll", p.toFixed(4));
     nav.classList.toggle("is-scrolled", scrollY > 40);
-    syncShape();
   };
-  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener(
+    "scroll",
+    () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(onScroll);
+      }
+    },
+    { passive: true },
+  );
   addEventListener("resize", () => syncShape(true));
   onScroll();
 }
@@ -763,9 +860,9 @@ async function boot() {
     `indexing ${publications.length} research papers … ok`,
     `linking ${projects.length} agentic systems … ok`,
     "calibrating trust lattice … ok",
-    "sampling portrait → point cloud …",
+    "locking face-id landmarks …",
     "syncing clock · Asia/Dubai … ok",
-    "hologram online.",
+    "vision online. welcome.",
   ];
   const worldReady = startWorld();
   if (reduced) {
@@ -814,13 +911,10 @@ async function startWorld() {
     const { World, webglAvailable } = await import("./world.js");
     if (!webglAvailable()) throw new Error("no webgl");
     world = new World(canvas, { reducedMotion: reduced });
-    $("#ptsLabel").textContent = world.N.toLocaleString("en-US");
     $("#hudPts").textContent = world.N.toLocaleString("en-US");
-    world.onShape = (_name, label) => {
-      const el = $("#hudMode");
-      scramble(el, label, 500);
-    };
-    await world.build({ photo: profile.photo, crop: profile.hologramCrop, domains: researchDomains });
+    const labels = { halo: "FACE-ID.ORBIT", galaxy: "GALAXY", memory: "LEMNISCATE.∞", trust: "LATTICE.ICOSA", engineering: "MODULES.3³", network: "NETWORK.MLP", globe: "GLOBE.DXB", waves: "FIELD.WAVE", dust: "STARDUST", portal: "PORTAL.OPEN" };
+    world.onShape = (name) => scramble($("#hudMode"), labels[name] || name.toUpperCase(), 500);
+    world.build({ domains: researchDomains });
     world.start();
     if (reduced) syncShape(true);
   } catch (err) {
@@ -846,6 +940,7 @@ setupReveal();
 setupCursor();
 setupMagnetic();
 setupTilt();
+setupScanTilt();
 setupStatement();
 setupClock();
 setupMenu();
