@@ -23,13 +23,16 @@ export const profile = {
   github: "https://github.com/RiyanBhargava",
   linkedin: "https://www.linkedin.com/in/riyan-bhargava/",
   status: "Open to research collaborations, AI & ML engineering roles",
-  // The photo is used twice: as the hero's 3D particle hologram and as the
-  // "field recording" card in About. `hologramCrop` picks the region of the
-  // photo (fractions of width/height) that becomes the hologram.
-  photo: "./assets/riyan.jpg",
-  photoAlt: "Riyan Bhargava presenting at the podium of BITS Pilani, Dubai Campus",
-  photoCaption: "Presenting research · BITS Pilani, Dubai Campus",
-  hologramCrop: { x: 0.29, y: 0.12, w: 0.43, h: 0.76 },
+  // Hero portrait (4:5, 880×1100). The face-scan overlay in index.html is drawn
+  // for this exact crop, so re-tune its landmark points if you swap the photo.
+  photo: "./assets/riyan-hero.jpg",
+  photoAlt: "Riyan Bhargava at the BITS Pilani, Dubai Campus atrium",
+  // The "Field log" photo deck in About (4:5 images work best).
+  gallery: [
+    { src: "./assets/riyan-stage.jpg", tag: "On stage", caption: "Presenting ideas to a live audience", alt: "Riyan speaking at a lectern" },
+    { src: "./assets/riyan-alibaba.jpg", tag: "GenAI Hackathon", caption: "Alibaba Cloud certificate · UAE GenAI Hackathon 2024", alt: "Riyan holding an Alibaba Cloud certificate for the UAE GenAI Hackathon 2024" },
+    { src: "./assets/riyan-acm.jpg", tag: "ACM Council", caption: "Leading technical sessions with ACM", alt: "Riyan in an ACM Council jacket at a podium, giving a thumbs-up" },
+  ],
   coordinates: "25.1316°N 55.4205°E",
   intro:
     "Exploring how intelligent systems remember, reason, and earn our trust. Turning research into AI that works in the real world.",
@@ -38,6 +41,8 @@ export const profile = {
   education: {
     institution: "BITS Pilani, Dubai",
     logo: "./assets/bits-logo.jpg",
+    banner: "./assets/bits-campus.jpg",
+    bannerAlt: "Riyan in the atrium of BITS Pilani, Dubai Campus, beside the illuminated campus sign",
     degree: "B.E. in Computer Science",
     period: "September 2023 — Present",
     cgpa: "9.12",
@@ -285,7 +290,7 @@ export const projects = [
 
 export const learning = [
   {
-    name: "The 100-question journey",
+    name: "The 1,000-question journey",
     subtitle: "LeetCode · Data structures & algorithms",
     status: "In progress",
     description:
@@ -309,8 +314,10 @@ export const experience = [
     company: "Emirates",
     logo: "./assets/emirates-logo.webp",
     role: "Software Engineering Intern",
+    department: "Automation Department",
+    location: "Dubai, UAE",
     period: "June — August 2025",
-    summary: "Applied AI engineering in the world of aviation.",
+    summary: "Software engineering in Emirates' Automation Department, bringing applied AI to aviation at scale.",
     points: [
       {
         title: "Intelligent developer workflows",
@@ -322,7 +329,7 @@ export const experience = [
       },
       {
         title: "Transformer-based PNR processing",
-        text: "Designed and benchmarked PyTorch and Keras models, optimizing architecture, training performance, and memory efficiency. Achieved 89.47% accuracy in aviation message classification.",
+        text: "Designed and benchmarked PyTorch and Keras models, optimizing architecture, training performance, and memory efficiency.",
       },
     ],
   },

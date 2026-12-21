@@ -6,8 +6,7 @@ import { profile, researchDomains, publications, projects, learning, experience 
 // Content checks catch the edits most likely to break the site.
 assert.ok(profile.email.includes("@"), "profile.email looks wrong");
 assert.ok(profile.typedPhrases.length, "Add at least one typed phrase");
-const crop = profile.hologramCrop;
-assert.ok(crop && ["x", "y", "w", "h"].every((k) => crop[k] >= 0 && crop[k] <= 1), "hologramCrop values must be 0–1");
+for (const g of profile.gallery || []) assert.ok(g.src && g.alt && g.caption, "Each gallery photo needs src, alt and caption");
 new Intl.DateTimeFormat("en-GB", { timeZone: profile.timezone }).format(new Date());
 
 const unique = (list, what) => assert.equal(new Set(list.map((x) => x.id)).size, list.length, `${what} IDs must be unique`);
@@ -44,6 +43,9 @@ for (const entry of [
   "vendor/three.core.min.js",
   "vendor/THREE-LICENSE.txt",
   local(profile.photo),
+  "assets/avatar.jpg",
+  ...(profile.gallery || []).map((g) => local(g.src)),
+  ...[profile.education.logo, profile.education.banner].filter(Boolean).map(local),
   ...experience.filter((x) => x.logo).map((x) => local(x.logo)),
 ])
   assert.ok(files.includes(entry), `Missing file: ${entry}`);
