@@ -22,7 +22,7 @@ export const profile = {
   phoneHref: "+971568671639",
   github: "https://github.com/RiyanBhargava",
   linkedin: "https://www.linkedin.com/in/riyan-bhargava/",
-  status: "Open to research collaborations & AI engineering roles",
+  status: "Open to research collaborations, AI & ML engineering roles",
   // The photo is used twice: as the hero's 3D particle hologram and as the
   // "field recording" card in About. `hologramCrop` picks the region of the
   // photo (fractions of width/height) that becomes the hologram.
