@@ -748,8 +748,6 @@ function setupClock() {
   const tick = () => {
     const s = fmt.format(new Date());
     $("#clock").textContent = s;
-    const bc = $("#bootClock");
-    if (bc) bc.textContent = `DXB ${s}`;
   };
   tick();
   setInterval(tick, 1000);
@@ -844,56 +842,15 @@ function setupScroll() {
 /* Boot                                                                */
 /* ------------------------------------------------------------------ */
 
-async function boot() {
-  const log = $("#bootLog");
-  const lines = [
-    "mounting /memory/persistent … ok",
-    `indexing ${publications.length} research papers … ok`,
-    `linking ${projects.length} agentic systems … ok`,
-    "calibrating trust lattice … ok",
-    "rendering portrait …",
-    "syncing clock · Asia/Dubai … ok",
-    "vision online. welcome.",
-  ];
-  const worldReady = startWorld();
-  if (reduced) {
-    await worldReady;
-    $("#boot").remove();
-    return heroIntro();
-  }
-  let skip = false;
-  $("#boot").addEventListener("click", () => (skip = true));
-  const pct = $("#bootPct");
-  const bar = $("#bootBar");
-  const t0 = performance.now();
-  const DUR = 2300;
-  let shown = 0;
-  let ready = false;
-  worldReady.then(() => (ready = true));
-  await new Promise((resolve) => {
-    const tick = (now) => {
-      let p = Math.min(1, (now - t0) / DUR);
-      if (!ready) p = Math.min(p, 0.9);
-      if (skip && ready) p = 1;
-      const v = Math.round(p * 100);
-      pct.textContent = pad(v, 3);
-      bar.style.transform = `scaleX(${p})`;
-      const want = Math.floor(p * lines.length);
-      while (shown < want) {
-        const li = document.createElement("li");
-        li.innerHTML = `<span>${pad(shown + 1)}</span>${esc(lines[shown])}`;
-        log.appendChild(li);
-        shown++;
-      }
-      if (p >= 1) setTimeout(resolve, skip ? 0 : 250);
-      else requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  });
-  $("#boot").classList.add("is-done");
-  setTimeout(() => $("#boot")?.remove(), 1200);
-  heroIntro();
-  setTimeout(() => syncShape(true), 250);
+function boot() {
+  startWorld();
+  // Two frames so the hidden intro state paints before it animates in.
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      heroIntro();
+      syncShape(true);
+    }),
+  );
 }
 
 async function startWorld() {
@@ -907,7 +864,7 @@ async function startWorld() {
     world.onShape = (name) => scramble($("#hudMode"), labels[name] || name.toUpperCase(), 500);
     world.build({ domains: researchDomains });
     world.start();
-    if (reduced) syncShape(true);
+    syncShape(true);
   } catch (err) {
     console.warn("3D world unavailable:", err);
     root.classList.add("no-webgl");

@@ -194,9 +194,9 @@ export const publications = [
       "A hybrid deep learning architecture with attention mechanisms for multiclass dermoscopic image classification.",
     details:
       "SepraNeXt combines ConvNeXtV2 blocks with latent-token separable self-attention, placing attention in later stages for a compact architecture. The ISIC 2019 study investigates an accuracy–parameter trade-off, supported by parallel data loading and mixed-precision training.",
-    venue: null,
+    venue: "CINS 2026",
     ranking: null,
-    status: "Under publication",
+    status: "Accepted · to appear",
     tags: ["Computer vision", "Attention", "Medical AI"],
     url: null,
   },
