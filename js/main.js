@@ -551,15 +551,6 @@ function heroIntro() {
   });
   setTimeout(typeLoop, 900);
   setTimeout(() => countUp($("#heroStats")), 900);
-  const lock = () => {
-    $("#scan").classList.add("is-locked");
-    $("#scanStatus").textContent = "IDENTITY CONFIRMED";
-    const el = $("#scanMatch");
-    el.dataset.count = "99.7";
-    el.dataset.dec = "1";
-    countUp(el.parentElement);
-  };
-  setTimeout(lock, reduced ? 0 : 3000);
 }
 
 /** Tilt the hero card in 3D toward the cursor; layers inside sit at different depths. */
@@ -860,7 +851,7 @@ async function boot() {
     `indexing ${publications.length} research papers … ok`,
     `linking ${projects.length} agentic systems … ok`,
     "calibrating trust lattice … ok",
-    "locking face-id landmarks …",
+    "rendering portrait …",
     "syncing clock · Asia/Dubai … ok",
     "vision online. welcome.",
   ];
@@ -912,7 +903,7 @@ async function startWorld() {
     if (!webglAvailable()) throw new Error("no webgl");
     world = new World(canvas, { reducedMotion: reduced });
     $("#hudPts").textContent = world.N.toLocaleString("en-US");
-    const labels = { halo: "FACE-ID.ORBIT", galaxy: "GALAXY", memory: "LEMNISCATE.∞", trust: "LATTICE.ICOSA", engineering: "MODULES.3³", network: "NETWORK.MLP", globe: "GLOBE.DXB", waves: "FIELD.WAVE", dust: "STARDUST", portal: "PORTAL.OPEN" };
+    const labels = { halo: "ORBIT.HALO", galaxy: "GALAXY", memory: "LEMNISCATE.∞", trust: "LATTICE.ICOSA", engineering: "MODULES.3³", network: "NETWORK.MLP", globe: "GLOBE.DXB", waves: "FIELD.WAVE", dust: "STARDUST", portal: "PORTAL.OPEN" };
     world.onShape = (name) => scramble($("#hudMode"), labels[name] || name.toUpperCase(), 500);
     world.build({ domains: researchDomains });
     world.start();

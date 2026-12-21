@@ -23,15 +23,14 @@ export const profile = {
   github: "https://github.com/RiyanBhargava",
   linkedin: "https://www.linkedin.com/in/riyan-bhargava/",
   status: "Open to research collaborations, AI & ML engineering roles",
-  // Hero portrait (4:5, 880×1100). The face-scan overlay in index.html is drawn
-  // for this exact crop, so re-tune its landmark points if you swap the photo.
+  // Hero portrait (4:5, e.g. 880×1100). Keep the whole head in frame.
   photo: "./assets/riyan-hero.jpg",
-  photoAlt: "Riyan Bhargava at the BITS Pilani, Dubai Campus atrium",
+  photoAlt: "Riyan Bhargava in an ACM Council jacket, giving a thumbs-up at a podium",
   // The "Field log" photo deck in About (4:5 images work best).
   gallery: [
+    { src: "./assets/riyan-bits.jpg", tag: "BITS Pilani, Dubai", caption: "Home base · BITS Pilani, Dubai Campus", alt: "Riyan in the atrium of BITS Pilani, Dubai Campus" },
     { src: "./assets/riyan-stage.jpg", tag: "On stage", caption: "Presenting ideas to a live audience", alt: "Riyan speaking at a lectern" },
-    { src: "./assets/riyan-alibaba.jpg", tag: "GenAI Hackathon", caption: "Alibaba Cloud certificate · UAE GenAI Hackathon 2024", alt: "Riyan holding an Alibaba Cloud certificate for the UAE GenAI Hackathon 2024" },
-    { src: "./assets/riyan-acm.jpg", tag: "ACM Council", caption: "Leading technical sessions with ACM", alt: "Riyan in an ACM Council jacket at a podium, giving a thumbs-up" },
+    { src: "./assets/riyan-podium.jpg", tag: "Research talk", caption: "Presenting research at BITS Pilani, Dubai Campus", alt: "Riyan presenting at the BITS Pilani, Dubai Campus podium" },
   ],
   coordinates: "25.1316°N 55.4205°E",
   intro:
