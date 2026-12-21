@@ -1,633 +1,273 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="is-booting">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#060611" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#03040a" />
+    <title>Riyan Bhargava — AI Research & Engineering</title>
     <meta
       name="description"
-      content="Riyan Bhargava — AI researcher and aspiring AI engineer at BITS Pilani, Dubai. Exploring LLM agent memory, trustworthy AI, and production systems."
+      content="Riyan Bhargava — AI researcher and aspiring AI engineer at BITS Pilani, Dubai. Exploring LLM agent memory, trustworthy AI, and production AI systems."
     />
-    <meta
-      property="og:title"
-      content="Riyan Bhargava — AI Research & Engineering"
-    />
-    <meta
-      property="og:description"
-      content="Exploring how intelligent systems remember, reason, and earn our trust."
-    />
+    <meta property="og:title" content="Riyan Bhargava — AI Research & Engineering" />
+    <meta property="og:description" content="Exploring how intelligent systems remember, reason, and earn our trust." />
     <meta property="og:type" content="website" />
-    <meta
-      property="og:image"
-      content="https://riyan-bhargava-research.dewyswift8.chatgpt.site/assets/social-card.png"
-    />
-    <meta
-      property="og:url"
-      content="https://riyan-bhargava-research.dewyswift8.chatgpt.site"
-    />
+    <meta property="og:image" content="https://riyanbhargava.github.io/assets/social-card.png" />
+    <meta property="og:url" content="https://riyanbhargava.github.io/" />
+    <link rel="canonical" href="https://riyanbhargava.github.io/" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-    <link rel="stylesheet" href="./styles.css" />
-    <link rel="stylesheet" href="./space.css" />
-    <link rel="stylesheet" href="./features.css" />
-    <link rel="stylesheet" href="./lab.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Tektur:wght@400;500;600;700;800;900&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap"
     />
-    <title>Riyan Bhargava — AI Research & Engineering</title>
+    <link rel="preload" as="image" href="./assets/riyan.jpg" />
+    <link rel="stylesheet" href="./css/main.css" />
   </head>
   <body>
-    <canvas id="starfield" class="starfield" aria-hidden="true"></canvas>
-    <div class="space-nebula" aria-hidden="true"></div>
-    <div class="space-grain" aria-hidden="true"></div>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <div class="scroll-progress" aria-hidden="true"></div>
-    <header class="site-header">
-      <a class="brand" href="#home" aria-label="Riyan Bhargava, home"
-        ><span class="brand-mark">r<span>.</span>b</span
-        ><span class="brand-name"
-          >Riyan Bhargava<span>Research & engineering</span></span
-        ></a
-      >
-      <nav class="desktop-nav" aria-label="Main navigation">
-        <a href="#about">About</a><a href="#research">Research</a
-        ><a href="#projects">Projects</a><a href="#experience">Experience</a>
+    <!-- Boot sequence -->
+    <div class="boot" id="boot" aria-hidden="true">
+      <div class="boot__inner">
+        <div class="boot__top"><span>RB/OS</span><span>NEURAL INTERFACE v4.0</span><span id="bootClock">DXB</span></div>
+        <ol class="boot__log" id="bootLog"></ol>
+        <div class="boot__count"><span id="bootPct">000</span><small>%</small></div>
+        <div class="boot__bar"><i id="bootBar"></i></div>
+        <div class="boot__bottom"><span>INITIALISING HOLOGRAM</span><span>CLICK TO SKIP</span></div>
+      </div>
+    </div>
+
+    <!-- Persistent 3D world -->
+    <canvas id="world" class="world" aria-hidden="true"></canvas>
+    <div class="bg-aurora" aria-hidden="true"></div>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <div class="cursor" aria-hidden="true">
+      <div class="cursor__dot"></div>
+      <div class="cursor__ring"><span class="cursor__label"></span></div>
+    </div>
+
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="nav" id="nav">
+      <a class="nav__logo" href="#home" aria-label="Riyan Bhargava — back to top" data-magnetic>
+        <span class="logo-mark"><b>R</b><b>B</b></span><span class="logo-dot"></span>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#about" data-scramble><i>01</i>About</a>
+        <a href="#research" data-scramble><i>02</i>Research</a>
+        <a href="#projects" data-scramble><i>03</i>Projects</a>
+        <a href="#experience" data-scramble><i>04</i>Experience</a>
+        <a href="#stack" data-scramble><i>05</i>Stack</a>
+        <a href="#recognition" data-scramble><i>06</i>Recognition</a>
       </nav>
-      <a href="#contact" class="nav-contact"
-        >Let’s talk <span aria-hidden="true">↗</span></a
-      >
-      <button
-        class="command-trigger"
-        data-command-trigger
-        aria-label="Quick navigation (Control or Command K)"
-      >
-        <span aria-hidden="true">⌘</span><kbd>K</kbd>
-      </button>
-      <button
-        class="menu-toggle"
-        aria-label="Open navigation"
-        aria-expanded="false"
-        aria-controls="mobile-nav"
-      >
-        <span></span><span></span>
-      </button>
-      <nav
-        id="mobile-nav"
-        class="mobile-nav"
-        aria-label="Mobile navigation"
-        hidden
-      >
-        <a href="#about">About</a><a href="#research">Research</a
-        ><a href="#projects">Projects</a><a href="#experience">Experience</a
-        ><a href="#contact">Get in touch ↗</a>
-      </nav>
+      <div class="nav__right">
+        <span class="nav__clock" title="Local time in Dubai"><span class="pulse"></span>DXB <time id="clock">--:--:--</time></span>
+        <a class="btn btn--sm btn--glow" href="#contact" data-magnetic>Let’s talk</a>
+        <button class="nav__menu" id="menuBtn" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr-only">Menu</span></button>
+      </div>
     </header>
 
+    <div class="menu" id="menu" hidden>
+      <nav aria-label="Mobile">
+        <a href="#about"><i>01</i>About</a>
+        <a href="#research"><i>02</i>Research</a>
+        <a href="#projects"><i>03</i>Projects</a>
+        <a href="#experience"><i>04</i>Experience</a>
+        <a href="#stack"><i>05</i>Stack</a>
+        <a href="#recognition"><i>06</i>Recognition</a>
+        <a href="#contact"><i>07</i>Contact</a>
+      </nav>
+    </div>
+
+    <aside class="rail" id="rail" aria-hidden="true"></aside>
+    <div class="hud" aria-hidden="true">
+      <span><em>MODE</em> <b id="hudMode">BOOT</b></span>
+      <span><em>PTS</em> <b id="hudPts">0</b></span>
+      <span><em>SCROLL</em> <b id="hudScroll">000</b>%</span>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
     <main id="main">
-      <section id="home" class="hero section-shell">
-        <div class="hero-topline">
-          <span class="eyebrow"
-            ><span class="status-dot"></span> AI RESEARCHER & ASPIRING AI
-            ENGINEER</span
-          ><span class="mono hero-location"
-            >DUBAI, UAE <span>25.2048° N, 55.2708° E</span></span
-          >
-        </div>
-        <div class="hero-body">
-          <div class="hero-copy">
-            <p class="intro-label">Hello, I’m Riyan.</p>
-            <h1>
-              Exploring<br />intelligence.<br /><span class="accent"
-                >Beyond limits.</span
-              >
-            </h1>
-            <p class="typewriter-row">
-              <span aria-hidden="true" class="typewriter-symbol">⌘</span
-              ><span id="typed-prefix" aria-hidden="true"></span>
-              <span id="typed-text" aria-hidden="true"></span
-              ><span class="type-caret" aria-hidden="true"></span
-              ><span id="typed-accessible" class="sr-only"></span>
-            </p>
-            <p id="hero-intro" class="hero-description"></p>
-            <div class="hero-actions">
-              <button id="enter-lab" class="button button-primary">
-                Enter the research lab <span aria-hidden="true">↗</span></button
-              ><a class="button button-text" href="#projects"
-                >Selected projects <span aria-hidden="true">↓</span></a
-              >
-            </div>
-            <div
-              class="reactor-inspector"
-              data-reactor-inspector
-              aria-live="polite"
-            ></div>
-          </div>
-          <div
-            class="hero-art"
-            aria-label="Research reactor: select an orbit to explore agent memory, trustworthy AI, and AI engineering"
-          >
-            <div class="art-cross cross-one" aria-hidden="true">+</div>
-            <div class="art-cross cross-two" aria-hidden="true">+</div>
-            <div class="art-label mono">
-              RESEARCH REACTOR <span>THREE DIRECTIONS. ONE CURIOSITY.</span>
-            </div>
-            <canvas id="neural-canvas" aria-hidden="true"></canvas>
-            <button
-              class="orbital-tag orbital-tag-one"
-              data-domain="memory"
-              aria-pressed="true"
-            >
-              <span class="orbital-tag-icon">◈</span>
-              <div>
-                <small>RESEARCH COORDINATE / 01</small
-                ><strong>Agent memory</strong>
-              </div>
-              <span class="orbital-tag-dot"></span>
-            </button>
-            <button
-              class="orbital-tag orbital-tag-two"
-              data-domain="trust"
-              aria-pressed="false"
-            >
-              <span class="orbital-tag-icon">✧</span>
-              <div>
-                <small>RESEARCH COORDINATE / 02</small
-                ><strong>Trustworthy AI</strong>
-              </div>
-              <span class="orbital-tag-dot"></span>
-            </button>
-            <button
-              class="orbital-tag orbital-tag-three"
-              data-domain="engineering"
-              aria-pressed="false"
-            >
-              <span class="orbital-tag-icon">⌘</span>
-              <div>
-                <small>EXPLORATION / 03</small><strong>AI engineering</strong>
-              </div>
-            </button>
-            <div class="art-note mono">
-              <span class="art-signal"></span> A UNIVERSE OF POSSIBILITIES
-            </div>
-            <button
-              class="motion-toggle"
-              aria-label="Pause 3D animation"
-              aria-pressed="false"
-            >
-              <span aria-hidden="true">Ⅱ</span>
-            </button>
-            <span class="art-caption mono"
-              >SELECT AN ORBIT · DRAG TO ROTATE <span>↔</span></span
-            >
-          </div>
-        </div>
-        <div class="hero-bottom">
-          <div class="hero-affiliations">
-            <span class="mono">CURRENTLY AT</span
-            ><span class="hero-bits-brand"
-              ><img
-                class="bits-seal"
-                src="./assets/bits-logo.jpg"
-                alt=""
-                width="38"
-                height="38"
-              /><strong>BITS Pilani<span>, Dubai</span></strong></span
-            ><span class="divider"></span><span class="mono">PREVIOUSLY</span
-            ><span class="logo-crop logo-crop-small"
-              ><img
-                class="emirates-logo"
-                src="./assets/emirates-logo.webp"
-                alt="Emirates"
-                width="768"
-                height="768"
-            /></span>
-          </div>
-          <a href="#about" class="scroll-link mono"
-            >SCROLL TO EXPLORE <span>↓</span></a
-          >
-        </div>
-      </section>
-
-      <div class="mission-data section-shell" aria-label="Portfolio overview">
-        <div>
-          <span class="mission-value">06<span>↗</span></span>
-          <p>Research papers</p>
-          <small>QUESTIONS INTO CONTRIBUTIONS</small>
-        </div>
-        <div>
-          <span class="mission-value">02<span>⌘</span></span>
-          <p>Featured systems</p>
-          <small>IDEAS INTO WORKING SOFTWARE</small>
-        </div>
-        <div>
-          <span class="mission-value">9.12<span>/ 10</span></span>
-          <p>Academic CGPA</p>
-          <small>BITS PILANI, DUBAI</small>
-        </div>
-        <a href="#contact"
-          ><span class="mission-symbol">✳</span>
-          <p>Let’s explore<br />what’s possible.</p>
-          <span class="mission-arrow">↗</span></a
-        >
-      </div>
-
-      <div class="topic-strip" aria-hidden="true">
-        <div>
-          LLM AGENTS <span>✳</span> PERSISTENT MEMORY <span>✳</span> TRUSTWORTHY
-          AI <span>✳</span> APPLIED DEEP LEARNING <span>✳</span> AI ENGINEERING
-          <span>✳</span>
-        </div>
-      </div>
-
-      <section id="about" class="section-shell section-space about-section">
-        <div class="section-kicker">
-          <span class="eyebrow">01 / A LITTLE CONTEXT</span
-          ><span class="mono">THE PERSON BEHIND THE WORK</span>
-        </div>
-        <div class="about-layout">
-          <div>
-            <h2>
-              Research-minded.<br /><span class="muted-heading"
-                >Builder at heart.</span
-              >
-            </h2>
-            <p id="about-copy" class="body-large"></p>
-            <div class="about-links" id="about-links"></div>
-          </div>
-          <aside class="education-card">
-            <div class="education-head">
-              <img
-                id="education-logo"
-                class="bits-seal"
-                src="./assets/bits-logo.jpg"
-                alt="BITS Pilani emblem"
-                width="56"
-                height="56"
-              /><span class="mono">EDUCATION</span
-              ><span class="status-dot"></span>
-            </div>
-            <h3 id="education-name"></h3>
-            <p id="education-degree"></p>
-            <p id="education-period" class="mono"></p>
-            <div class="cgpa">
-              <strong id="cgpa-value"></strong
-              ><span>/ 10<span>CGPA</span></span>
-            </div>
-            <details class="coursework">
-              <summary>
-                Relevant coursework <span aria-hidden="true">+</span>
-              </summary>
-              <div id="coursework-list" class="tags"></div>
-            </details>
-          </aside>
-        </div>
-        <div class="focus-row">
-          <span class="mono">MY RESEARCH LENS</span>
-          <p>
-            How can AI agents remember better,<br />act safely, and work for
-            everyone?
+      <!-- HERO -->
+      <section class="hero section" id="home" data-shape="portrait" data-label="Hello">
+        <div class="hero__copy">
+          <p class="chip chip--status intro" style="--d: 0"><span class="pulse"></span><span id="heroStatus"></span></p>
+          <p class="hero__hello intro" style="--d: 1" aria-hidden="true"><span class="mono">// hello, world —</span> I’m</p>
+          <h1 class="hero__title" aria-label="Riyan Bhargava">
+            <span class="hero__line"><span class="hero__word" data-split>RIYAN</span></span>
+            <span class="hero__line"><span class="hero__word hero__word--grad" data-split>BHARGAVA</span></span>
+          </h1>
+          <p class="hero__role intro" style="--d: 3" id="heroRole"></p>
+          <p class="hero__typed intro" style="--d: 4">
+            <span class="mono prompt">~/riyan $</span> <span id="typedPrefix"></span>
+            <span class="typed" id="typed"></span><span class="caret" aria-hidden="true"></span>
           </p>
-          <a href="#research" aria-label="Explore research" class="circle-link"
-            >↘</a
-          >
+          <div class="hero__cta intro" style="--d: 5">
+            <a class="btn btn--primary" href="#research" data-magnetic data-cursor="Dive">Explore research <span aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="#contact" data-magnetic>Get in touch</a>
+          </div>
+          <dl class="hero__stats intro" style="--d: 6" id="heroStats"></dl>
+        </div>
+
+        <div class="hero__stage" data-stage="portrait">
+          <img class="hero__fallback" id="heroFallback" alt="" />
+          <div class="frame"><i></i><i></i><i></i><i></i></div>
+          <div class="stage-tag stage-tag--tl intro" style="--d: 7">
+            <b>SUBJ_01 // RIYAN.B</b><span>HOLOGRAPHIC RECONSTRUCTION</span>
+          </div>
+          <div class="stage-tag stage-tag--tr intro" style="--d: 8">
+            <b><span id="ptsLabel">18,000</span> PTS</b><span>DEPTH · LUMA-MAPPED</span>
+          </div>
+          <div class="stage-tag stage-tag--bl intro" style="--d: 9">
+            <b id="coords"></b><span>BITS PILANI · DUBAI</span>
+          </div>
+          <div class="stage-tag stage-tag--br intro" style="--d: 10">
+            <b>◎ HOVER TO DISTURB</b><span>CLICK ANYWHERE TO PULSE</span>
+          </div>
+        </div>
+
+        <a class="scroll-cue" href="#about" aria-label="Scroll to About"><span>SCROLL TO INITIALISE</span><i></i></a>
+      </section>
+
+      <div class="band" aria-hidden="true"><div class="band__track" id="band"></div></div>
+
+      <!-- ABOUT -->
+      <section class="section" id="about" data-shape="galaxy" data-label="About">
+        <header class="sec-head">
+          <p class="sec-head__meta"><span>01</span><i></i><span>Identity</span></p>
+          <h2 class="sec-title" data-reveal>The human <em>behind</em> the signal.</h2>
+        </header>
+        <div class="about">
+          <figure class="photo" data-tilt data-cursor="Hi!">
+            <div class="photo__media">
+              <img id="aboutPhoto" alt="" loading="lazy" />
+              <div class="photo__glitch" aria-hidden="true"></div>
+              <div class="photo__glitch photo__glitch--b" aria-hidden="true"></div>
+              <div class="photo__lines" aria-hidden="true"></div>
+              <div class="photo__sweep" aria-hidden="true"></div>
+            </div>
+            <div class="photo__hud" aria-hidden="true">
+              <span class="rec"><i></i>REC</span>
+              <span>CAM_02 · F/2.8</span>
+              <span id="frameCount">00:00:00:00</span>
+            </div>
+            <div class="frame"><i></i><i></i><i></i><i></i></div>
+            <figcaption id="photoCaption"></figcaption>
+          </figure>
+          <div class="about__body">
+            <p class="statement" id="statement"></p>
+            <p class="about__text" id="aboutText" data-reveal></p>
+            <div class="edu" id="edu" data-reveal></div>
+          </div>
+        </div>
+        <div class="course" aria-label="Coursework"><div class="course__track" id="course"></div></div>
+      </section>
+
+      <!-- RESEARCH -->
+      <section class="section" id="research" data-shape="domain" data-label="Research">
+        <header class="sec-head">
+          <p class="sec-head__meta"><span>02</span><i></i><span>Research</span></p>
+          <h2 class="sec-title" data-reveal>How machines <em>remember</em>,<br />reason &amp; earn trust.</h2>
+          <p class="sec-sub" id="researchSub" data-reveal></p>
+        </header>
+        <div class="research">
+          <div class="research__main">
+            <div class="domains" role="tablist" aria-label="Research directions" id="domains"></div>
+            <div class="domain-info" id="domainInfo" aria-live="polite"></div>
+            <div class="filters" id="filters" role="group" aria-label="Filter papers"></div>
+            <ol class="papers" id="papers"></ol>
+          </div>
+          <div class="research__side">
+            <div class="reactor" data-stage="domain">
+              <div class="reactor__rings" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="frame"><i></i><i></i><i></i><i></i></div>
+              <div class="reactor__top"><b id="reactorCode">01</b><span id="reactorLabel"></span></div>
+              <div class="reactor__symbol" id="reactorSymbol" aria-hidden="true"></div>
+              <p class="reactor__meaning" id="reactorMeaning"></p>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section id="research" class="research-section section-space">
-        <div class="section-shell">
-          <div class="section-kicker">
-            <span class="eyebrow">02 / RESEARCH & PUBLICATIONS</span
-            ><span class="mono">FROM QUESTIONS TO CONTRIBUTIONS</span>
-          </div>
-          <div class="section-heading">
-            <div>
-              <h2>
-                Ideas worth<br /><span class="muted-heading"
-                  >investigating.</span
-                >
-              </h2>
-              <p class="section-description">
-                Agent memory, reliable intelligence, and deep learning<br
-                  class="desktop-break"
-                />
-                that reaches beyond the benchmark.
-              </p>
-            </div>
-            <div class="research-count">
-              <span>06</span
-              ><span class="mono">RESEARCH PAPERS<br />AND COUNTING</span>
-            </div>
-          </div>
-          <div class="constellation-explorer">
-            <div class="exhibit-heading">
-              <span class="eyebrow">THE RESEARCH CONSTELLATION</span
-              ><span class="mono">SELECT A PAPER · DRAG TO EXPLORE</span>
-            </div>
-            <div id="constellation-stage" class="constellation-stage">
-              <canvas id="constellation-canvas" aria-hidden="true"></canvas>
-              <div id="constellation-labels" class="constellation-labels"></div>
-            </div>
-            <div class="constellation-legend">
-              <span><i style="--node-color: #bba1ff"></i>LLM agents</span
-              ><span
-                ><i style="--node-color: #81dcf3"></i>Vision & fairness</span
-              ><span
-                ><i style="--node-color: #efba87"></i>Software
-                intelligence</span
-              >
-              <p>Connections group papers by research area.</p>
-            </div>
-          </div>
-          <div class="research-toolbar">
-            <div
-              class="research-filters"
-              role="group"
-              aria-label="Filter research papers"
-            >
-              <button
-                class="filter active"
-                data-filter="all"
-                aria-pressed="true"
-              >
-                All research <span>06</span></button
-              ><button class="filter" data-filter="agents" aria-pressed="false">
-                LLM agents</button
-              ><button class="filter" data-filter="vision" aria-pressed="false">
-                Vision & fairness</button
-              ><button
-                class="filter"
-                data-filter="systems"
-                aria-pressed="false"
-              >
-                Software intelligence
-              </button>
-            </div>
-            <label class="paper-search"
-              ><span aria-hidden="true">⌕</span
-              ><span class="sr-only">Search research papers</span
-              ><input
-                id="paper-search"
-                type="search"
-                placeholder="Find a paper…"
-                maxlength="200"
-                autocomplete="off"
-            /></label>
-          </div>
-          <p
-            id="research-results-status"
-            class="research-results-status"
-            role="status"
-          ></p>
-          <div id="publication-list" class="publication-list"></div>
-          <p class="research-footnote">
-            <span class="status-dot"></span> Full papers and publication links
-            will be added as they become available.
-          </p>
+      <!-- PROJECTS -->
+      <section class="section" id="projects" data-shape="network" data-label="Projects">
+        <header class="sec-head">
+          <p class="sec-head__meta"><span>03</span><i></i><span>Builds</span></p>
+          <h2 class="sec-title" data-reveal>Ideas, compiled into <em>systems</em>.</h2>
+        </header>
+        <div class="projects" id="projectList"></div>
+        <div class="learning">
+          <p class="learning__label mono" data-reveal>// LEARNING IN PUBLIC</p>
+          <div class="learning__grid" id="learning"></div>
         </div>
       </section>
 
-      <section id="projects" class="section-shell section-space">
-        <div class="section-kicker">
-          <span class="eyebrow">03 / SELECTED ENGINEERING</span
-          ><a
-            class="text-link mono"
-            id="all-github"
-            target="_blank"
-            rel="noopener noreferrer"
-            >ALL REPOSITORIES ↗</a
-          >
-        </div>
-        <div class="section-heading">
-          <div>
-            <h2>
-              Built to work.<br /><span class="muted-heading"
-                >Designed to matter.</span
-              >
-            </h2>
-          </div>
-          <p class="section-description narrow">
-            Bringing research instincts into practical systems, thoughtful
-            infrastructure, and working applications.
-          </p>
-        </div>
-        <div id="project-grid" class="project-grid"></div>
-        <div class="learning-heading">
-          <span class="mono">THE LEARNING NEVER STOPS</span
-          ><span class="small-text"
-            >Building in public, one commit at a time.</span
-          >
-        </div>
-        <div id="learning-grid" class="learning-grid"></div>
+      <!-- EXPERIENCE -->
+      <section class="section" id="experience" data-shape="globe" data-label="Experience">
+        <header class="sec-head">
+          <p class="sec-head__meta"><span>04</span><i></i><span>Experience</span></p>
+          <h2 class="sec-title" data-reveal>Cleared for <em>take-off</em>.</h2>
+        </header>
+        <div class="xp" id="xp"></div>
       </section>
 
-      <section id="experience" class="section-space experience-section">
-        <div class="section-shell">
-          <div class="section-kicker">
-            <span class="eyebrow">04 / INDUSTRY EXPERIENCE</span
-            ><span class="mono">RESEARCH MEETS THE REAL WORLD</span>
+      <!-- STACK -->
+      <section class="section" id="stack" data-shape="waves" data-label="Stack">
+        <header class="sec-head">
+          <p class="sec-head__meta"><span>05</span><i></i><span>Stack</span></p>
+          <h2 class="sec-title" data-reveal>The <em>toolkit</em>, in orbit.</h2>
+        </header>
+        <div class="stack">
+          <div class="stack__legend" id="skillLegend"></div>
+          <div class="sphere" id="sphere" data-cursor="Drag" data-no-pulse>
+            <ul id="sphereList"></ul>
           </div>
-          <div id="experience-content"></div>
         </div>
       </section>
 
-      <section id="toolkit" class="section-shell section-space">
-        <div class="section-kicker">
-          <span class="eyebrow">05 / THE TOOLKIT</span
-          ><span class="mono">TOOLS FOR TURNING IDEAS INTO SYSTEMS</span>
+      <!-- RECOGNITION -->
+      <section class="section" id="recognition" data-shape="dust" data-label="Recognition">
+        <header class="sec-head">
+          <p class="sec-head__meta"><span>06</span><i></i><span>Recognition</span></p>
+          <h2 class="sec-title" data-reveal>Signals of <em>impact</em>.</h2>
+        </header>
+        <div class="awards" id="awards"></div>
+        <div class="lead">
+          <h3 class="lead__title" data-reveal>Leadership</h3>
+          <ul class="lead__list" id="leadership"></ul>
         </div>
-        <div class="section-heading">
-          <h2>
-            Depth in AI.<br /><span class="muted-heading"
-              >Breadth in building.</span
-            >
+      </section>
+
+      <!-- CONTACT -->
+      <section class="section contact" id="contact" data-shape="portal" data-label="Contact">
+        <div class="contact__stage" data-stage="portal"></div>
+        <div class="contact__inner">
+          <p class="sec-head__meta sec-head__meta--center"><span>07</span><i></i><span>Connect</span></p>
+          <h2 class="contact__title" data-reveal>
+            <span>Let’s build</span>
+            <span>what’s <em>next</em>.</span>
           </h2>
-          <p class="section-description narrow">
-            From the first experiment to the serving layer. A toolkit that spans
-            the full development cycle.
-          </p>
+          <p class="contact__intro" data-reveal>Research collaborations, AI engineering roles, or a good idea — the portal’s open.</p>
+          <button class="contact__email" id="emailBtn" data-magnetic data-cursor="Copy">
+            <span id="emailText"></span>
+            <small>CLICK TO COPY</small>
+          </button>
+          <div class="contact__links" id="contactLinks"></div>
         </div>
-        <div id="skills-grid" class="skills-grid"></div>
-      </section>
-
-      <section id="recognition" class="section-space recognition-section">
-        <div class="section-shell">
-          <div class="section-kicker">
-            <span class="eyebrow">06 / RECOGNITION & COMMUNITY</span
-            ><span class="mono">A FEW MILESTONES ALONG THE WAY</span>
-          </div>
-          <div class="section-heading">
-            <h2>
-              Good work.<br /><span class="muted-heading"
-                >Shared momentum.</span
-              >
-            </h2>
-          </div>
-          <div id="awards-list" class="awards-list"></div>
-          <div class="leadership-layout">
-            <div>
-              <span class="eyebrow">BEYOND THE CODE</span>
-              <h3>Building communities,<br />not just systems.</h3>
-              <p class="section-description">
-                Creating space for ideas, collaboration, and the next generation
-                of builders at BITS Pilani, Dubai.
-              </p>
-            </div>
-            <div id="leadership-list" class="leadership-list"></div>
-          </div>
-        </div>
-      </section>
-
-      <section id="contact" class="section-shell contact-section">
-        <div class="section-kicker">
-          <span class="eyebrow"
-            ><span class="status-dot"></span> LET’S MAKE SOMETHING
-            MEANINGFUL</span
-          ><span class="mono">07 / WHAT’S NEXT?</span>
-        </div>
-        <h2>
-          A good conversation<br />can spark
-          <span class="accent">what’s next.</span>
-        </h2>
-        <div class="contact-bottom">
-          <p>
-            Research collaborations, AI engineering opportunities,<br
-              class="desktop-break"
-            />
-            or an interesting idea. I’d love to hear from you.
-          </p>
-          <div class="contact-actions">
-            <a id="contact-email" class="button button-primary"
-              >Get in touch <span aria-hidden="true">↗</span></a
-            ><button id="copy-email" class="copy-email">
-              <span aria-hidden="true">⧉</span> Copy email
-            </button>
-          </div>
-        </div>
-        <div class="contact-links" id="contact-links"></div>
       </section>
     </main>
 
-    <footer class="site-footer section-shell">
-      <a class="brand-mark" href="#home" aria-label="Back to top"
-        >r<span>.</span>b</a
-      >
-      <p>© <span id="current-year"></span> Riyan Bhargava</p>
-      <span class="mono">CURIOSITY IS A WORK IN PROGRESS.</span
-      ><a href="#home" class="back-to-top">Back to top ↑</a>
+    <footer class="footer">
+      <span>© <span id="year"></span> Riyan Bhargava</span>
+      <span class="mono">Rendered in particles · Built in Dubai</span>
+      <a href="#home" data-magnetic>Back to top ↑</a>
     </footer>
-    <dialog id="detail-dialog">
-      <div class="dialog-top">
-        <span class="mono" id="dialog-category"></span
-        ><button class="dialog-close" aria-label="Close details">×</button>
-      </div>
-      <div id="dialog-content"></div>
-    </dialog>
-    <dialog id="lab-dialog" class="lab-dialog" aria-labelledby="lab-title">
-      <header class="lab-header">
-        <div>
-          <span class="eyebrow">RIYAN’S RESEARCH LAB</span>
-          <h2 id="lab-title">Three directions. One curiosity.</h2>
-        </div>
-        <button id="close-lab">
-          Exit lab <span aria-hidden="true">×</span>
-        </button>
-      </header>
-      <div class="lab-layout">
-        <div id="lab-scene" class="lab-scene"></div>
-        <aside class="lab-sidebar">
-          <p class="lab-intro">
-            The reactor is a map of my work. Choose a direction to change its
-            form and explore the research behind it.
-          </p>
-          <div
-            class="lab-domain-controls"
-            role="group"
-            aria-label="Research directions"
-          >
-            <button data-domain="memory" aria-pressed="true">
-              <span>01</span>Agent memory <span>∞</span></button
-            ><button data-domain="trust" aria-pressed="false">
-              <span>02</span>Trustworthy AI <span>◇</span></button
-            ><button data-domain="engineering" aria-pressed="false">
-              <span>03</span>AI engineering <span>⌘</span>
-            </button>
-          </div>
-          <div
-            class="reactor-inspector"
-            data-reactor-inspector
-            aria-live="polite"
-          ></div>
-          <button id="reset-reactor" class="reset-reactor">
-            Reset viewpoint <span aria-hidden="true">↺</span>
-          </button>
-          <p class="lab-help">
-            Drag to rotate. Select a work to read more.<br />Escape returns you
-            to the portfolio.
-          </p>
-        </aside>
-      </div>
-    </dialog>
-    <dialog id="command-dialog" aria-labelledby="command-title">
-      <div class="command-heading">
-        <span class="command-orbit" aria-hidden="true">⌘</span>
-        <div>
-          <h2 id="command-title">Explore the portfolio</h2>
-          <p>Jump to a section, paper, or project.</p>
-        </div>
-        <button id="command-close" aria-label="Close quick navigation">
-          <kbd>Esc</kbd>
-        </button>
-      </div>
-      <div class="command-input-wrap">
-        <span aria-hidden="true">⌕</span
-        ><input
-          id="command-search"
-          type="search"
-          placeholder="Where would you like to go?"
-          autocomplete="off"
-          maxlength="200"
-          aria-label="Search portfolio navigation"
-          role="combobox"
-          aria-autocomplete="list"
-          aria-expanded="true"
-          aria-controls="command-results"
-        />
-      </div>
-      <div
-        id="command-results"
-        role="listbox"
-        aria-label="Navigation results"
-      ></div>
-      <p id="command-status" class="sr-only" role="status"></p>
-      <div class="command-footer">
-        <span><kbd>↑</kbd><kbd>↓</kbd> to explore</span
-        ><span><kbd>↵</kbd> to select</span><span><kbd>Esc</kbd> to close</span>
-      </div>
-    </dialog>
-    <div class="utility-dock" aria-label="Portfolio controls">
-      <button
-        id="global-motion"
-        aria-pressed="false"
-        aria-label="Pause visual effects"
-      >
-        <span aria-hidden="true">◉</span
-        ><span class="motion-label">Motion on</span></button
-      ><span class="dock-divider" aria-hidden="true"></span
-      ><button data-command-trigger aria-label="Open quick navigation">
-        <span aria-hidden="true">⌘</span><kbd>K</kbd></button
-      ><a href="#home" aria-label="Back to top">↑</a>
-    </div>
-    <div id="toast" role="status" class="toast"></div>
-    <noscript
-      ><div class="noscript-note">
-        Enable JavaScript to see research and project details. Contact Riyan at
-        <a href="mailto:f20230115@dubai.bits-pilani.ac.in"
-          >f20230115@dubai.bits-pilani.ac.in</a
-        >.
-      </div></noscript
-    >
-    <script type="module" src="./app.js"></script>
+
+    <noscript><style>.boot{display:none}.intro,[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
+    <script type="module" src="./js/main.js"></script>
   </body>
 </html>

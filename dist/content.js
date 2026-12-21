@@ -3,6 +3,7 @@
  * Edit this file to update the site. No markup or component changes needed.
  * Publication links: replace `url: null` with the eventual DOI/arXiv URL.
  * Only add a conference when it is confirmed. Status labels are independent.
+ * The hero "Venues" stat counts distinct conferences across all papers.
  */
 export const profile = {
   name: "Riyan Bhargava",
@@ -21,6 +22,15 @@ export const profile = {
   phoneHref: "+971568671639",
   github: "https://github.com/RiyanBhargava",
   linkedin: "https://www.linkedin.com/in/riyan-bhargava/",
+  status: "Open to research collaborations & AI engineering roles",
+  // The photo is used twice: as the hero's 3D particle hologram and as the
+  // "field recording" card in About. `hologramCrop` picks the region of the
+  // photo (fractions of width/height) that becomes the hologram.
+  photo: "./assets/riyan.jpg",
+  photoAlt: "Riyan Bhargava presenting at the podium of BITS Pilani, Dubai Campus",
+  photoCaption: "Presenting research · BITS Pilani, Dubai Campus",
+  hologramCrop: { x: 0.29, y: 0.12, w: 0.43, h: 0.76 },
+  coordinates: "25.1316°N 55.4205°E",
   intro:
     "Exploring how intelligent systems remember, reason, and earn our trust. Turning research into AI that works in the real world.",
   about:
@@ -103,7 +113,7 @@ export const publications = [
       "LALM combines a compact recurrent state with a bounded exact-text sidecar, balancing semantic memory with the ability to reproduce names, dates, and corrected values. The study examines the accuracy–storage trade-off through synthetic long-horizon streams and local evaluations on LongMemEval and LoCoMo.",
     venue: "IEEE ICTAI 2026",
     ranking: "CORE B",
-    status: "Under publication",
+    status: "Accepted · to appear",
     tags: ["Agent memory", "Long-horizon reasoning"],
     url: null,
   },
@@ -117,9 +127,9 @@ export const publications = [
       "Controlling retrieval exposure in persistent agent memory, with conditional recovery of information lineage.",
     details:
       "K-REX checks candidate memories against private keyed retrieval probes and protected anchors before admission. Conflicting or risky entries are quarantined. A conditional action-time audit can recover a safe decision by tracing and quarantining the responsible untrusted lineage. The findings come from controlled local evaluations.",
-    venue: null,
+    venue: "CINS 2026",
     ranking: null,
-    status: "Under publication",
+    status: "Accepted · to appear",
     tags: ["Memory security", "Retrieval control"],
     url: null,
   },
@@ -133,9 +143,9 @@ export const publications = [
       "A leakage-audited approach to monitoring tool-using agents from partial execution traces.",
     details:
       "AgentTripWire defines a prefix-only evaluation protocol that excludes post-decision information, audits split overlap, and calibrates thresholds using validation data. Its contribution is a transparent monitoring protocol and baseline, with explicit limits on what short-horizon risk signals establish.",
-    venue: null,
+    venue: "CINS 2026",
     ranking: null,
-    status: "Under publication",
+    status: "Accepted · to appear",
     tags: ["Agent safety", "Monitoring"],
     url: null,
   },
@@ -151,7 +161,7 @@ export const publications = [
       "This work integrates demographic, performance, and collaboration fairness into federated model aggregation. The aim is to balance classification performance and equitable participation across centers while allowing the underlying patient data to remain local.",
     venue: "AICCSA 2026",
     ranking: "CORE C",
-    status: "Under publication",
+    status: "Accepted · to appear",
     tags: ["Federated learning", "Fairness", "Medical AI"],
     url: null,
   },
@@ -164,9 +174,9 @@ export const publications = [
       "Forecasting future software maintenance risk using the signals available when a patch is introduced.",
     details:
       "A pilot-scale, forward-only forecasting study using patch-time signals from nine public Python repositories. Repository holdouts and temporal validation evaluate the prediction of excess future rework. The intended application is review prioritization, with exploratory analyses kept separate from primary results.",
-    venue: null,
+    venue: "CINS 2026",
     ranking: null,
-    status: "Under publication",
+    status: "Accepted · to appear",
     tags: ["Software intelligence", "Risk forecasting"],
     url: null,
   },

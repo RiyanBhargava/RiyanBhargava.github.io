@@ -1,114 +1,57 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import {
-  profile,
-  publications,
-  projects,
-  learning,
-  researchDomains,
-} from "../dist/content.js";
+import { profile, researchDomains, publications, projects, learning, experience } from "../dist/content.js";
 
-// Content checks catch the edits most likely to break a personal portfolio.
-assert.ok(profile.email.includes("@"));
-assert.ok(profile.education.cgpa);
-assert.equal(
-  new Set(researchDomains.map((domain) => domain.id)).size,
-  researchDomains.length,
-);
-for (const domain of researchDomains) {
-  assert.ok(domain.title && domain.meaning && domain.color);
-  assert.ok(
-    domain.papers.every((id) => publications.some((paper) => paper.id === id)),
-  );
-  assert.ok(
-    domain.projects.every((id) =>
-      projects.some((project) => project.id === id),
-    ),
-  );
+// Content checks catch the edits most likely to break the site.
+assert.ok(profile.email.includes("@"), "profile.email looks wrong");
+assert.ok(profile.typedPhrases.length, "Add at least one typed phrase");
+const crop = profile.hologramCrop;
+assert.ok(crop && ["x", "y", "w", "h"].every((k) => crop[k] >= 0 && crop[k] <= 1), "hologramCrop values must be 0–1");
+new Intl.DateTimeFormat("en-GB", { timeZone: profile.timezone }).format(new Date());
+
+const unique = (list, what) => assert.equal(new Set(list.map((x) => x.id)).size, list.length, `${what} IDs must be unique`);
+unique(researchDomains, "Domain");
+unique(publications, "Paper");
+unique(projects, "Project");
+
+for (const d of researchDomains) {
+  assert.ok(d.title && d.meaning && d.color && d.symbol, `Domain ${d.id} is incomplete`);
+  for (const id of d.papers) assert.ok(publications.some((p) => p.id === id), `Domain ${d.id} links unknown paper ${id}`);
+  for (const id of d.projects) assert.ok(projects.some((p) => p.id === id), `Domain ${d.id} links unknown project ${id}`);
 }
-assert.ok(
-  profile.typedPhrases.length &&
-    profile.typedPhrases.every(
-      (phrase) => typeof phrase === "string" && phrase.trim(),
-    ),
-);
-new Intl.DateTimeFormat("en-GB", { timeZone: profile.timezone }).format(
-  new Date(),
-);
-for (const project of projects) {
-  assert.ok(project.workflow.length);
-  assert.ok(
-    project.workflow.every(
-      (step) => step.name && step.description && step.output,
-    ),
-  );
+for (const p of publications) {
+  assert.ok(p.title && p.description && p.status, `Paper ${p.id} is incomplete`);
+  if (p.url) assert.equal(new URL(p.url).protocol, "https:");
 }
-assert.equal(
-  new Set(publications.map((p) => p.id)).size,
-  publications.length,
-  "Paper IDs must be unique",
-);
-assert.equal(
-  new Set(projects.map((p) => p.id)).size,
-  projects.length,
-  "Project IDs must be unique",
-);
-for (const paper of publications) {
-  assert.ok(paper.title && paper.description && paper.status);
-  assert.ok(["agents", "vision", "systems"].includes(paper.category));
-  if (paper.url) assert.equal(new URL(paper.url).protocol, "https:");
+for (const p of projects) {
+  assert.ok(p.workflow.length && p.workflow.every((s) => s.name && s.description && s.output), `Project ${p.id} workflow is incomplete`);
 }
-for (const link of [
-  profile.github,
-  profile.linkedin,
-  ...projects.map((p) => p.github),
-  ...learning.map((p) => p.url),
-])
-  assert.equal(new URL(link).protocol, "https:");
+for (const link of [profile.github, profile.linkedin, ...projects.map((p) => p.github), ...learning.map((l) => l.url)])
+  assert.equal(new URL(link).protocol, "https:", `Links must use https: ${link}`);
+
+// Files referenced by the page and content must exist.
 const dist = new URL("../dist/", import.meta.url);
-const files = (await readdir(dist, { recursive: true })).map((file) =>
-  file.replaceAll("\\", "/"),
-);
-assert.ok(
-  !files.some((file) => /\.pdf$/i.test(file)),
-  "Research PDFs must not be included",
-);
+const files = (await readdir(dist, { recursive: true })).map((f) => f.replaceAll("\\", "/"));
+const local = (p) => p.replace(/^\.\//, "");
 for (const entry of [
   "index.html",
-  "styles.css",
-  "space.css",
-  "space-effects.js",
-  "features.js",
-  "features.css",
-  "project-details.js",
-  "utils.js",
-  "reactor.js",
-  "exhibits.js",
-  "lab.css",
+  "css/main.css",
+  "js/main.js",
+  "js/world.js",
+  "content.js",
   "vendor/three.module.min.js",
   "vendor/three.core.min.js",
   "vendor/THREE-LICENSE.txt",
-  "app.js",
-  "content.js",
-  "neural-scene.js",
-  "assets/favicon.svg",
-  "assets/social-card.png",
-  "assets/emirates-logo.webp",
-  "assets/bits-logo.jpg",
+  local(profile.photo),
+  ...experience.filter((x) => x.logo).map((x) => local(x.logo)),
 ])
-  assert.ok(files.includes(entry), `Missing asset: ${entry}`);
+  assert.ok(files.includes(entry), `Missing file: ${entry}`);
+assert.ok(!files.some((f) => /\.pdf$/i.test(f)), "Research PDFs must not be included");
+
 const html = await readFile(new URL("index.html", dist), "utf8");
-for (const id of [
-  "home",
-  "about",
-  "research",
-  "projects",
-  "experience",
-  "contact",
-])
+for (const id of ["home", "about", "research", "projects", "experience", "stack", "recognition", "contact"])
   assert.ok(html.includes(`id="${id}"`), `Missing section: ${id}`);
-console.log(
-  `Verified ${publications.length} papers, ${projects.length} featured projects, ${learning.length} learning repositories, asset references, and PDF exclusion.`,
-);
-console.log(`Ready to serve or deploy: ${fileURLToPath(dist)}`);
+
+console.log(`✓ ${publications.length} papers, ${projects.length} projects, ${researchDomains.length} research domains, assets present.`);
+console.log(`Ready to deploy: ${fileURLToPath(dist)}`);
